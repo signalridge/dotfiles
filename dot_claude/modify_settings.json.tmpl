@@ -67,6 +67,16 @@ jq -n 1 >/dev/null 2>&1 || PATH="${XDG_STATE_HOME:-$HOME/.local/state}/nix/profi
        the next /model. */ -}}
 {{- if $claude.model -}}{{- $_ := set $env "ANTHROPIC_MODEL" $claude.model -}}{{- end -}}
 {{- if $claude.timeout_ms -}}{{- $_ := set $env "API_TIMEOUT_MS" (toString $claude.timeout_ms) -}}{{- end -}}
+{{- /* Outbound-data opt-outs that cost no features: error reports (stack
+       traces to a third-party tracker), /feedback·/bug·/share and
+       Claude-drafted feedback (they upload the transcript), and the "How is
+       Claude doing?" survey. NOT set: DISABLE_TELEMETRY / DO_NOT_TRACK /
+       CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC — each also disables
+       feature-flag fetching, which stops claude.ai-synced skills/plugins (the
+       org's anthropic-skills), MCP skills, /ship and more. */ -}}
+{{- $_ := set $env "DISABLE_ERROR_REPORTING" "1" -}}
+{{- $_ := set $env "DISABLE_FEEDBACK_COMMAND" "1" -}}
+{{- $_ := set $env "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY" "1" -}}
 
 {{- /* -------------------------------------------------------- permissions --
      Rule grammar: Bash rules are command patterns with a SPACE before the
@@ -166,7 +176,9 @@ jq -n 1 >/dev/null 2>&1 || PATH="${XDG_STATE_HOME:-$HOME/.local/state}/nix/profi
        ~/.claude.json replBridgePlaceholders); autoUploadSessions mirrors
        sessions to claude.ai view-only. Both must be false at USER scope:
        repo-scoped settings can only turn Remote Control off, never on.
-       `/remote-control` inside a session still connects on demand. */ -}}
+       disableRemoteControl goes further and removes every on-demand entry
+       (`/remote-control`, `claude --remote-control`), so no local session is
+       ever bridged to claude.ai/code. */ -}}
 {{- $managed := dict
       "apiKeyHelper" ""
       "env" $env
@@ -177,6 +189,7 @@ jq -n 1 >/dev/null 2>&1 || PATH="${XDG_STATE_HOME:-$HOME/.local/state}/nix/profi
       "alwaysThinkingEnabled" true
       "remoteControlAtStartup" false
       "autoUploadSessions" false
+      "disableRemoteControl" true
 }}
 FALLBACK="$(cat <<'CLAUDE_FALLBACK_EOF'
 {{ $fallback | toPrettyJson }}
