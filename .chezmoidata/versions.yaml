@@ -7,11 +7,11 @@ versions:
   nixInstallerAarch64LinuxSha256: 9f57d5948639498baca3f20fbc619ca22dc8ea6d101691761f20cc957d04a13c
   nixInstallerX8664LinuxSha256: 795f001c671068eabb3e4d321419fbd4f290531f01b3220ca7661061cfcd39ec
   nixVersion: v3.24.3
-  nixpkgsBootstrapRev: 619c39f6eac5d1ed6b8f073a9414baf7034b2356
+  nixpkgsBootstrapRev: d9479961b0aad699cf4ab2f6b5b4d8751dabeaea
   aquaInstaller: v4.1.2
   aquaInstallerSha256: 644692ba00e9bb45906aa39370fb1f2b972046ba6801b2ae348b7380c40e6a4b
   aquaVersion: v2.66.1
-  nixIndexDb: 2026-11-22-102233
+  nixIndexDb: 2026-11-29-110327
   paperlib: 3.1.12
   paperlibAmd64Sha256: 993d05c9bb9c8163f2d308736d2316ebf6db8a23b75133a170e22ea6e125746c
   paperlibArm64Sha256: a49ab642331632719079399c15551a6d0c9b16ca2f50a2ef35c297c3a9835459
@@ -53,7 +53,7 @@ versions:
   xSkillsRev: 95f4c6e4221f785fbf13b4a365eb44771605c431
   xurlSkillRev: 18dcb447f090667171ff23666a05d6d387e2aa73
   dailyDevSkillsRev: 49f816e402a21874b13b989613a6bb5f8e33d070
-  opcSkillsRev: 274fce61584f213a35eec1a0df4d5642c4ebce93
+  opcSkillsRev: 540a2c793c1039346cdb1e1b98f87f7ddd2d6c5a
   zigDevelopmentPlaybookSkillRev: 72cab69050cc84793603ea7a9d82de367cdd104c
   rustDevelopmentPlaybookSkillRev: eea186a4c35edecd47058c62b44cf8643fc7cc07
   samberCcSkillsGolangRev: d68d80aec298e1b74b37c2a472c002b5217248b3
@@ -64,10 +64,10 @@ versions:
   bobmatnycMpmSkillsRev: 718070a7d622921b01687799a1f9613f36c6f615
   humanizerEnRev: a32f24407364c74c812b43c15926d638bee1e072
   humanizerJaRev: 1b850cfe8529f7836025b2edd15b3d64447f8fb6
-  quAiWeiRev: 366981d243505eaacd58b233f33501265eb0856b
+  quAiWeiRev: f1914979af5f37c2321ce7520401211ef2a87e5e
   drawioSkillRev: 89ff88cb27cd876d9085071d4f73c2502d0492e4
   beautifyGithubReadmeSkillRev: fcdb950f81a9ffa0c2bb47c42ae1636c8bdd92bb
-  mattpocockSkillsRev: bbadaa631c37af594e5a05c9cefacd9956136b18
-  githubAwesomeCopilotRev: 93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf
+  mattpocockSkillsRev: 255351f0a1d3a3a1b6fcf87200c1110f5e8c5777
+  githubAwesomeCopilotRev: 15befe8a46d477ad87e654669482cd3efe238ba2
   softaworksAgentToolkitRev: 3027f20f3181758385a1bb8c022d4041dfb4de84
   repoDocsSkillsRev: 52674499dce957deb146fa51363f6e8e42802097
