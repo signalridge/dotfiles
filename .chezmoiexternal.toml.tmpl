@@ -30,9 +30,12 @@
   "bats-testing-patterns" "shell"
   "bazel-build-optimization" "devtools"
   "beautify-github-readme" "design"
+  "benchmark-checklist" "devtools"
+  "blast-radius" "devtools"
   "brand-guidelines" "design"
   "canvas-design" "design"
   "changelog-automation" "dev-docs"
+  "correct" "devtools"
   "cost-optimization" "cloud"
   "cqrs-implementation" "backend"
   "crafting-effective-readmes" "dev-docs"
@@ -97,6 +100,7 @@
   "python-testing-patterns" "python"
   "python-type-safety" "python"
   "qu-ai-wei" "writing"
+  "reframe" "product"
   "rag-implementation" "ai-llm"
   "react-best-practices" "typescript"
   "react-native-architecture" "typescript"
@@ -121,6 +125,7 @@
   "sql-optimization-patterns" "data"
   "supabase-postgres-best-practices" "data"
   "tailwind-design-system" "design"
+  "tdd" "testing"
   "temporal-python-testing" "python"
   "terraform-module-library" "cloud"
   "theme-factory" "design"
@@ -148,6 +153,7 @@
   "expo-cicd-workflows" "typescript"
   "azure-deploy" "cloud"
   "skill-scanner" "meta"
+  "unslop" "writing"
   "using-gh-cli" "devtools"
   "baoyu-diagram" "design"
   "baoyu-infographic" "design"
@@ -785,6 +791,36 @@
     exact = true
     stripComponents = 3
     include = ["repo-docs-skills-*/skills/{{ $skill }}/**"]
+    refreshPeriod = "168h"
+
+{{ end -}}
+
+# ------------------------------------------------------------------------------
+# cursor/plugins pstack (MIT, poteto) — cherry-picked engineering skills only.
+# The rest of pstack is Cursor-bound (multi-model arena/swarm with per-runner
+# worktrees, setup-pstack model routing) or overlaps existing skills (unslop vs
+# humanizer, technical-writing vs dev-docs, typescript-best-practices vs ts-*).
+# All are disable-model-invocation (slash-only), so unslop never auto-fires
+# against humanizer-en/qu-ai-wei. blast-radius mentions pstack's arena; treat
+# that step as optional. interrogate is NOT pulled: upstream depends on arena's
+# per-runner git worktrees + Cursor model rules, so a self-contained Claude Code
+# port lives in dot_harnesses/skills/devtools/interrogate/.
+# ------------------------------------------------------------------------------
+{{- $pstackSkills := list
+  "benchmark-checklist"
+  "blast-radius"
+  "correct"
+  "reframe"
+  "tdd"
+  "unslop"
+}}
+{{- range $skill := $pstackSkills }}
+[".harnesses/skills/{{ index $cat $skill }}/{{ $skill }}"]
+    type = "archive"
+    url = "https://github.com/cursor/plugins/archive/{{ $.versions.cursorPluginsRev }}.tar.gz"
+    exact = true
+    stripComponents = 4
+    include = ["plugins-*/pstack/skills/{{ $skill }}/**"]
     refreshPeriod = "168h"
 
 {{ end -}}
