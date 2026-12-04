@@ -122,6 +122,15 @@ view_image = true
 [plugins."slack@openai-curated"]
 enabled = true
 
+# Installed by `adeck install --mode artifacts --harness codex --no-cli --yes`.
+# Keep native registration across chezmoi apply; runtime files belong to Artideck.
+[plugins."adeck@adeck-managed"]
+enabled = true
+
+[marketplaces.adeck-managed]
+source_type = "local"
+source = "{{ .chezmoi.homeDir }}/.local/share/ryugi/install/plugins/codex"
+
 # =============================================================================
 # History Settings
 # =============================================================================

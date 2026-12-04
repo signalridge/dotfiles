@@ -92,6 +92,11 @@ lua = "5.4"
 # agent (codex / claude). Node >= 22.22 satisfied above.
 "npm:papilot" = "latest"
 
+# Artideck: local visual artifacts. CLI is managed by mise; install the Codex
+# integration with `adeck install --mode artifacts --harness codex --no-cli --yes`.
+# Keep artifacts mode so the plugin does not add the full development workflow.
+"npm:artideck" = "1.125.3"
+
 # AI coding usage analyzers
 "npm:ccusage" = "latest"
 "npm:@ccusage/codex" = "latest"

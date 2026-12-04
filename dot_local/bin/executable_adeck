@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+
+# Keep the package managed by mise and expose the command in non-mise shells.
+exec "${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}/bin/mise" exec npm:artideck -- adeck "$@"
