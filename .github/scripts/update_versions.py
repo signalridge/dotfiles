@@ -73,7 +73,6 @@ ENV_BY_KEY = {
     "mattpocockSkillsRev": "U_MATTPOCOCK_SKILLS_REV",
     "githubAwesomeCopilotRev": "U_GITHUB_AWESOME_COPILOT_REV",
     "softaworksAgentToolkitRev": "U_SOFTAWORKS_AGENT_TOOLKIT_REV",
-    "repoDocsSkillsRev": "U_REPO_DOCS_SKILLS_REV",
     "cursorPluginsRev": "U_CURSOR_PLUGINS_REV",
 }
 
