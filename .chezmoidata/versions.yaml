@@ -2,14 +2,14 @@
 # Pinned versions (auto-updated by GitHub Actions)
 # ─────────────────────────────────────────────────────────────────────────────
 versions:
-  nixInstaller: v3.24.3
-  nixInstallerAarch64DarwinSha256: 538c267c0bd419e02cb36f938fbf13683aa7046444d76306da2b5a72f4e340db
-  nixInstallerAarch64LinuxSha256: 9f57d5948639498baca3f20fbc619ca22dc8ea6d101691761f20cc957d04a13c
-  nixInstallerX8664LinuxSha256: 795f001c671068eabb3e4d321419fbd4f290531f01b3220ca7661061cfcd39ec
-  nixVersion: v3.24.3
-  nixpkgsBootstrapRev: 7687e73ff4391c39d61e37f5628756e47bfb0cdf
-  aquaInstaller: v4.1.2
-  aquaInstallerSha256: 644692ba00e9bb45906aa39370fb1f2b972046ba6801b2ae348b7380c40e6a4b
+  nixInstaller: v3.25.0
+  nixInstallerAarch64DarwinSha256: 275c0a23ecad306d7a27628c6668b9470d6db1d22220180d1b39cbfb0d8231ab
+  nixInstallerAarch64LinuxSha256: 9aefa60fec47b94293e6553331074466afd75080df6d8ec7d897737e7c62376a
+  nixInstallerX8664LinuxSha256: 3feff37da1ddc2b08c814706b7e595aca661639a42b96643c7011a08fb3c376c
+  nixVersion: v3.25.0
+  nixpkgsBootstrapRev: aa994752b26810444f71141fd14eb427c0748824
+  aquaInstaller: v4.2.1
+  aquaInstallerSha256: 1f7d1aa992a4119ab3f36a06a9f04e128d8fd89569d8e98e5598971b4934df7c
   aquaVersion: v2.66.1
   nixIndexDb: 2026-11-29-110327
   paperlib: 3.1.12
@@ -26,34 +26,34 @@ versions:
   azureFunctionsOsxX64Sha256: abca2f642f0da3c64ea39152e4670d6398ee0673955c92b2600eea6c4574b4de
   azureFunctionsLinuxArm64Sha256: cadf1e1c252ba7cc43a7266aef364da615911b63422dfa2173f81db6d81246ef
   azureFunctionsLinuxX64Sha256: 6e7286080c898d1f15a62c6dd7fcc06b8b6aa4a0347c4634d207e7b5adb92acb
-  cursorAgentVersion: 2026.12.01-2cce722
-  cursorAgentDarwinArm64Sha256: 10c3ec878292238b41ed8830b571b2a53e299e9ef14be8297c58954996b4ff6a
-  cursorAgentDarwinX64Sha256: fc6164bf17032ed672bbf0b260a4632b2915325492e4cb47e20a9756a1e29923
-  cursorAgentLinuxArm64Sha256: b0e67e5c4d0c3f21b2d3971be5eec0bb48b8ef8bb1dfd40b88160988c30c4be1
-  cursorAgentLinuxX64Sha256: c4eb58806b21affc0e84f52501f3429c5acc3c7d9307282e7924f16975396cb6
-  claudeWshobsonAgentsRev: c96b5f6552dba32e4492307493ee613581430715
-  claudeWshobsonAgentsSha256: 2a135834d0d75f6509878a89e70c80d092097049be41c111ce50d900ccb1ff51
-  claudeAnthropicsSkillsRev: e4bb5d960d87126ff3b3a8af1a104b7db67560ba
-  claudeAnthropicsSkillsSha256: 287d5d39770a929db26f35fd13833b53f1ac3db58b96c76602b3487f8f573e19
+  cursorAgentVersion: 2026.12.10-bbb5732
+  cursorAgentDarwinArm64Sha256: cf50ffd75dd14682be97ccb03c7482c683afeab02b482fb9cee70cfb5602637f
+  cursorAgentDarwinX64Sha256: 3a872d61bac269dac38c68c37ab735d2a496ceced73423b6407f690b3a6af95d
+  cursorAgentLinuxArm64Sha256: 867102a8c063f1dff9333c443eb7f04a4c3a446bae9a4f03227d63afa70395cc
+  cursorAgentLinuxX64Sha256: 05cc4609d415b89d2ef087739d98c08c1cef8e01f96ffaf8ead766bab7794df5
+  claudeWshobsonAgentsRev: 5f9deaac0f4162d47171d2ba67981ef7ddac9252
+  claudeWshobsonAgentsSha256: b5c03e4c76babc7c9ae88eab10ab6836cb8a2d112ced7b4b919647c37244b320
+  claudeAnthropicsSkillsRev: c82f95bc9d46711013adb11f692bcd915f559ce0
+  claudeAnthropicsSkillsSha256: 062674b4487dead9dd9b4a3689129bed7fe967d5e63a688672cbb34f2d8758d8
   claudeBaoyuSkillsRev: bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c
   phurynPmSkillsRev: 9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef
-  geminiDemolabRev: 6a5e364114af46a31afd64f833a41e3d83271da6
-  geminiDemolabSha256: ed47261536991521a4f681dee08c898112f53a818bb97f5b7e2993d10e42318e
+  geminiDemolabRev: 482f4ef68d6faf4daca4443aca7a63d073f8f21d
+  geminiDemolabSha256: 70ad0f48a905860fa62929e41643180b99f2f07bd624ec6c0ba718808ad56199
   openaiSkillsRev: 49f948faa9258a0c61caceaf225e179651397431
-  huggingfaceSkillsRev: aafb3adfb80951cc90836cc6fd17bb345aa49eef
-  getsentrySkillsRev: a582c51ee29d0f35e6ac321340796f77d43da733
-  trailofbitsSkillsRev: 149d7b21f4067765b82e67029730b42d228ef4b4
-  cloudflareSkillsRev: ff191de7d903788eceaf516a514ae7d3b56b924a
-  vercelLabsAgentSkillsRev: 5a37a6329fbad3666c3207392a6a7c0110e92efb
+  huggingfaceSkillsRev: b6c2970abe68217cdca8236c92c1cb82cbb1b0c7
+  getsentrySkillsRev: c6bfe453920f579a497019f3b03e8adbf182c32d
+  trailofbitsSkillsRev: c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5
+  cloudflareSkillsRev: a1a43d22585ad23bc4e51dc45dd70be030315939
+  vercelLabsAgentSkillsRev: 18e8440f8e9eebe072fe1617bf19af957e942a97
   vercelLabsNextSkillsRev: c522619e45aa3492fd2bfc916b308b275eff7798
-  vercelLabsAgentBrowserRev: f70fe8d918b364ad735d5535c853893d15d32cdb
+  vercelLabsAgentBrowserRev: 8e9f220d597179f9176e1b0c99f569fd2ef40f8e
   supabaseAgentSkillsRev: c9be0e931b7930f7d02126d04774d904c381e7d7
-  expoSkillsRev: 7d742fe8982af529bcf0cb7dbeedf8d03c66cd3e
-  microsoftSkillsRev: 47eb3888eb42aef074fcb617931bf6e5934e45d9
+  expoSkillsRev: 6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f
+  microsoftSkillsRev: 97ff865966d669c47be27703977f30df64d3533b
   xSkillsRev: 95f4c6e4221f785fbf13b4a365eb44771605c431
   xurlSkillRev: 18dcb447f090667171ff23666a05d6d387e2aa73
   dailyDevSkillsRev: 49f816e402a21874b13b989613a6bb5f8e33d070
-  opcSkillsRev: 7a2d222849124d1c5818d0c1774b2a7051d7b406
+  opcSkillsRev: 965bc633b89f1ef01f6381226873956fca9afd4e
   zigDevelopmentPlaybookSkillRev: 72cab69050cc84793603ea7a9d82de367cdd104c
   rustDevelopmentPlaybookSkillRev: eea186a4c35edecd47058c62b44cf8643fc7cc07
   samberCcSkillsGolangRev: 545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf
@@ -66,8 +66,8 @@ versions:
   humanizerJaRev: 1b850cfe8529f7836025b2edd15b3d64447f8fb6
   quAiWeiRev: 4ed6953883aa928997d1772dbf05a7ef5f6ecec4
   drawioSkillRev: 89ff88cb27cd876d9085071d4f73c2502d0492e4
-  beautifyGithubReadmeSkillRev: fcdb950f81a9ffa0c2bb47c42ae1636c8bdd92bb
-  mattpocockSkillsRev: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  githubAwesomeCopilotRev: c6c7ee0fccacd621aa968a4aa2a486caafe6e794
+  beautifyGithubReadmeSkillRev: ef7d9daf876d7abe70857e5ca26ca8b111550845
+  mattpocockSkillsRev: 8497ce434abe59d36dc159ef47d46b4f84912c4f
+  githubAwesomeCopilotRev: 661f6a79af554bc8dde726805b757a35b3a6224a
   softaworksAgentToolkitRev: 3027f20f3181758385a1bb8c022d4041dfb4de84
-  cursorPluginsRev: 837719080ab799afe01f1ed142f0feb64a6302bf
+  cursorPluginsRev: c6a1d764ee9eb0308ee099e17c04e566c76128b9
