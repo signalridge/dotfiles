@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Starline Salvage</title>
+<style>
+:root{--ink:#e8f4ff;--muted:#8ca8c4;--cyan:#67e8f9;--pink:#fb7185;--gold:#fbbf24;--panel:rgba(10,20,43,.76)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050816;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{display:grid;place-items:center;padding:18px;overflow-x:hidden}
+.shell{width:min(1040px,100%);position:relative}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 12px;padding:0 4px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:30px;height:30px;border:2px solid var(--cyan);border-radius:50%;position:relative;box-shadow:0 0 20px #22d3ee66}.brand-mark:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);left:9px;top:9px;box-shadow:0 0 13px var(--gold)}h1{font-size:clamp(16px,2vw,21px);letter-spacing:.15em;margin:0;text-transform:uppercase} .tag{font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{padding:11px 14px;background:var(--panel);border:1px solid #1d3557;border-radius:12px;backdrop-filter:blur(8px)}.stat-label{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}.stat-value{font-size:20px;font-weight:750;letter-spacing:.04em}.lives{color:var(--pink);letter-spacing:4px;font-size:17px}.arena-wrap{position:relative;border:1px solid #28466b;border-radius:18px;padding:7px;background:linear-gradient(135deg,#112548,#071228);box-shadow:0 24px 80px #0008,0 0 0 1px #0b1730 inset}.arena{position:relative;overflow:hidden;border-radius:12px;background:#050b1d;aspect-ratio:16/9;min-height:310px}.arena canvas{display:block;width:100%;height:100%;touch-action:none}.progress{height:4px;background:#132444;border-radius:4px;margin-top:8px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#a78bfa);box-shadow:0 0 12px var(--cyan);transition:width .15s}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:22px;background:linear-gradient(180deg,#050816cc,#071127dd);transition:opacity .25s}.overlay.hidden{opacity:0;pointer-events:none}.card{width:min(430px,100%);text-align:center;padding:28px 24px;border:1px solid #385a82;border-radius:18px;background:linear-gradient(160deg,#102344eF,#0b152cf4);box-shadow:0 18px 50px #0008}.eyebrow{color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.card h2{margin:10px 0 8px;font-size:clamp(27px,5vw,43px);letter-spacing:-.04em}.card p{color:#b5c9df;line-height:1.55;margin:0 auto 20px;max-width:350px;font-size:14px}.primary{border:0;border-radius:10px;color:#05101e;background:linear-gradient(100deg,#67e8f9,#c4b5fd);font-weight:800;font-size:14px;padding:12px 25px;cursor:pointer;box-shadow:0 8px 25px #67e8f944;transition:transform .15s,filter .15s}.primary:hover{filter:brightness(1.1);transform:translateY(-2px)}.primary:active{transform:translateY(1px)}.hint{margin-top:15px;color:#7189a7;font-size:11px;letter-spacing:.03em}.bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 4px 0;color:var(--muted);font-size:11px}.bottom b{color:#c4d7eb;font-weight:600}.pulse-note{color:var(--cyan)}
+@media(max-width:580px){body{padding:10px}.topbar{margin-bottom:9px}.tag{display:none}.hud{gap:5px;margin-bottom:9px}.stat{padding:8px 9px}.stat-value{font-size:17px}.lives{font-size:15px}.arena-wrap{padding:4px;border-radius:14px}.arena{min-height:360px;aspect-ratio:auto;height:min(70vh,600px)}.bottom{font-size:10px;align-items:flex-start}.bottom span:last-child{text-align:right}.card{padding:24px 17px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar"><div class="brand"><span class="brand-mark"></span><div><h1>Starline Salvage</h1><div class="tag">deep space recovery // sector 07</div></div></div><div class="tag" id="statusText">READY FOR LAUNCH</div></header>
+  <section class="hud" aria-label="Game status"><div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score">000000</span></div><div class="stat"><span class="stat-label">Sector</span><span class="stat-value" id="sector">01 / 05</span></div><div class="stat"><span class="stat-label">Hull</span><span class="stat-value lives" id="lives">***</span></div></section>
+  <section class="arena-wrap"><div class="arena" id="arena"><canvas id="game" aria-label="Starline Salvage game area"></canvas><div class="overlay" id="overlay"><div class="card"><div class="eyebrow" id="overEyebrow">Mission briefing</div><h2 id="overTitle">Collect the signal</h2><p id="overCopy">Guide your scout through the debris field. Recover cyan beacons, dodge the red fragments, and pulse the spacebar to clear a path.</p><button class="primary" id="startBtn">Start mission</button><div class="hint">Move: Arrow keys / WASD / pointer &nbsp; | &nbsp; Pulse: Space / click</div></div></div></div><div class="progress"><i id="progressBar"></i></div></section>
+  <footer class="bottom"><span><b class="pulse-note">PULSE</b> clears nearby debris and costs 1 charge</span><span>Beacons left: <b id="beacons">8</b></span></footer>
+</main>
+<script>
+(() => {
+  "use strict";
+  const canvas = document.getElementById("game"), ctx = canvas.getContext("2d"), arena = document.getElementById("arena");
+  const $ = id => document.getElementById(id);
+  let w=0,h=0,raf=0,last=0,playing=false,score=0,lives=3,sector=1,collected=0,needed=8,pulseCharges=3,keys={},pointer={x:0,y:0,active:false};
+  let ship,beacons=[],rocks=[],particles=[],stars=[],pulseFx=[];
+  const rnd=(a,b)=>a+Math.random()*(b-a), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  function resize(){const r=arena.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); w=r.width;h=r.height;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);if(ship){ship.x=clamp(ship.x,20,w-20);ship.y=clamp(ship.y,20,h-20)}}
+  function makeStars(){stars=Array.from({length:90},()=>({x:rnd(0,w),y:rnd(0,h),r:rnd(.35,1.7),a:rnd(.2,.85),z:rnd(.3,1.2)}))}
+  function newShip(){ship={x:w*.5,y:h*.78,r:13,tilt:0,inv:0}}
+  function resetSector(){collected=0;needed=7+sector;beacons=[];rocks=[];particles=[];pulseFx=[];newShip();for(let i=0;i<needed;i++)spawnBeacon();for(let i=0;i<5+sector*2;i++)spawnRock()}
+  function spawnBeacon(){let b={x:rnd(28,w-28),y:rnd(32,h*.72),r:7,phase:rnd(0,7),got:false};if(ship&&Math.hypot(b.x-ship.x,b.y-ship.y)<80)return spawnBeacon();beacons.push(b)}
+  function spawnRock(){const r=rnd(12,24), a=rnd(0,Math.PI*2);rocks.push({x:rnd(r,w-r),y:rnd(-50,-r),r,dx:Math.cos(a)*rnd(.25,1.2),dy:rnd(20,48)+sector*5,rot:rnd(0,7),spin:rnd(-1,1),shape:Array.from({length:7},()=>rnd(.72,1.16))})}
+  function burst(x,y,color,n=10){for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),s=rnd(20,95);particles.push({x,y,dx:Math.cos(a)*s,dy:Math.sin(a)*s,life:rnd(.35,.8),max:.8,color,r:rnd(1,3)})}}
+  function update(dt){
+    const speed=230;let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
+    if(pointer.active){ship.x+=(pointer.x-ship.x)*Math.min(1,dt*9);ship.y+=(pointer.y-ship.y)*Math.min(1,dt*9)}else if(dx||dy){const len=Math.hypot(dx,dy)||1;ship.x+=dx/len*speed*dt;ship.y+=dy/len*speed*dt}
+    ship.x=clamp(ship.x,18,w-18);ship.y=clamp(ship.y,18,h-18);ship.tilt=dx*.12;ship.inv=Math.max(0,ship.inv-dt);
+    rocks.forEach(r=>{r.x+=r.dx*dt*30;r.y+=r.dy*dt;r.rot+=r.spin*dt;if(r.y>h+r.r){r.y=-r.r;r.x=rnd(r,w-r.r)}});
+    beacons.forEach(b=>{b.phase+=dt*3;if(!b.got&&Math.hypot(b.x-ship.x,b.y-ship.y)<b.r+ship.r+4){b.got=true;collected++;score+=100+sector*20;burst(b.x,b.y,"#67e8f9",16)}});
+    rocks.forEach(r=>{if(ship.inv<=0&&Math.hypot(r.x-ship.x,r.y-ship.y)<r.r+ship.r-3){lives--;ship.inv=1.5;burst(ship.x,ship.y,"#fb7185",22);if(lives<=0)return endGame(false)}});
+    particles.forEach(p=>{p.x+=p.dx*dt;p.y+=p.dy*dt;p.dy+=18*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);pulseFx.forEach(p=>{p.r+=p.dr*dt;p.life-=dt});pulseFx=pulseFx.filter(p=>p.life>0);
+    if(collected>=needed){if(sector>=5)return endGame(true);sector++;score+=500;resetSector()}
+    updateHud();
+  }
+  function pulse(){if(!playing||pulseCharges<=0)return;pulseCharges--;pulseFx.push({x:ship.x,y:ship.y,r:10,dr:260,life:.55});rocks=rocks.filter(r=>{if(Math.hypot(r.x-ship.x,r.y-ship.y)<150){score+=25;burst(r.x,r.y,"#fbbf24",9);return false}return true});updateHud()}
+  function draw(){ctx.clearRect(0,0,w,h);const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#060c22");bg.addColorStop(1,"#0a1530");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);stars.forEach(s=>{s.x-=s.z*.18;if(s.x<0)s.x=w;ctx.globalAlpha=s.a*(.65+.35*Math.sin(performance.now()/900+s.x));ctx.fillStyle="#b9d7ff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill()});ctx.globalAlpha=1;
+    ctx.strokeStyle="#173358";ctx.lineWidth=1;for(let y=30;y<h;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+    beacons.forEach(b=>{if(b.got)return;const glow=ctx.createRadialGradient(b.x,b.y,1,b.x,b.y,25);glow.addColorStop(0,"#67e8f9aa");glow.addColorStop(1,"#67e8f900");ctx.fillStyle=glow;ctx.fillRect(b.x-25,b.y-25,50,50);ctx.fillStyle="#67e8f9";ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.phase*.2);ctx.beginPath();ctx.moveTo(0,-b.r-2);ctx.lineTo(b.r+2,0);ctx.lineTo(0,b.r+2);ctx.lineTo(-b.r-2,0);ctx.closePath();ctx.fill();ctx.restore()});
+    rocks.forEach(r=>{ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.rot);ctx.fillStyle="#d14d67";ctx.strokeStyle="#ff8a8a";ctx.lineWidth=1.5;ctx.beginPath();r.shape.forEach((v,i)=>{const a=i*Math.PI*2/7,x=Math.cos(a)*r*v,y=Math.sin(a)*r*v;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle="#6f2946";ctx.beginPath();ctx.arc(-r*.2,-r*.15,r*.25,0,7);ctx.fill();ctx.restore()});
+    pulseFx.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/.55);ctx.strokeStyle="#67e8f9";ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke()});ctx.globalAlpha=1;
+    particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});ctx.globalAlpha=1;
+    if(ship&&playing){ctx.save();ctx.translate(ship.x,ship.y);ctx.rotate(ship.tilt);if(ship.inv>0&&Math.floor(ship.inv*12)%2===0)ctx.globalAlpha=.35;ctx.shadowColor="#67e8f9";ctx.shadowBlur=18;ctx.fillStyle="#d9fbff";ctx.beginPath();ctx.moveTo(0,-17);ctx.lineTo(12,12);ctx.lineTo(0,8);ctx.lineTo(-12,12);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle="#67e8f9";ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(5,7);ctx.lineTo(0,4);ctx.lineTo(-5,7);ctx.closePath();ctx.fill();ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.moveTo(-4,11);ctx.lineTo(0,18+Math.random()*5);ctx.lineTo(4,11);ctx.fill();ctx.restore()}
+  }
+  function loop(t){if(!playing)return;const dt=Math.min(.035,(t-last)/1000||0);last=t;update(dt);draw();raf=requestAnimationFrame(loop)}
+  function updateHud(){$("score").textContent=String(score).padStart(6,"0");$("sector").textContent=String(sector).padStart(2,"0")+" / 05";$("lives").textContent="*".repeat(Math.max(0,lives))+"-".repeat(3-lives);$("beacons").textContent=Math.max(0,needed-collected)+" / "+needed;$('progressBar').style.width=(collected/needed*100)+"%";$('statusText').textContent=playing?"SIGNAL LOCKED // ACTIVE":"READY FOR LAUNCH"}
+  function show(title,copy,eyebrow,button){$("overTitle").textContent=title;$("overCopy").textContent=copy;$("overEyebrow").textContent=eyebrow;$('startBtn').textContent=button;$('overlay').classList.remove("hidden")}
+  function start(){score=0;lives=3;sector=1;pulseCharges=3;playing=true;$('overlay').classList.add("hidden");resetSector();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);updateHud()}
+  function endGame(win){playing=false;cancelAnimationFrame(raf);if(win){score+=1000;show("Sector secured","All five sectors recovered. Your clean run earned a command bonus of 1,000 points.","Mission complete","Play again")}else show("Hull breached","The debris field won this round. Recalibrate and take another run.","Mission failed","Try again");updateHud()}
+  function point(e){const r=canvas.getBoundingClientRect();pointer.x=clamp((e.clientX-r.left),0,w);pointer.y=clamp((e.clientY-r.top),0,h);pointer.active=true}
+  window.addEventListener("resize",()=>{resize();makeStars()});window.addEventListener("keydown",e=>{keys[e.key]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();if(e.key===" ")pulse()});window.addEventListener("keyup",e=>keys[e.key]=false);canvas.addEventListener("pointermove",point);canvas.addEventListener("pointerdown",e=>{point(e);if(e.pointerType!=="touch")pulse()});canvas.addEventListener("pointerup",()=>pointer.active=false);canvas.addEventListener("pointerleave",()=>pointer.active=false);$("startBtn").addEventListener("click",start);
+  resize();makeStars();newShip();draw();updateHud();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="微光札记：记录设计、技术与生活中的清醒思考。">
+  <title>微光札记 · 在复杂世界里保持好奇</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f3; --surface: #fffefa; --surface-2: #f0f1eb; --text: #20231f;
+      --muted: #737970; --line: #dfe2d8; --accent: #236b53; --accent-2: #d99b47;
+      --accent-soft: #e3f0e9; --shadow: 0 18px 50px rgba(32, 45, 35, .10);
+      --radius: 20px; --serif: Georgia, "Songti SC", "Noto Serif SC", serif;
+    }
+    [data-theme="dark"] { color-scheme: dark; --bg:#151915; --surface:#1d231e; --surface-2:#272e27; --text:#edf1e8; --muted:#a6afa4; --line:#374237; --accent:#8ed0ad; --accent-2:#e5b46d; --accent-soft:#253d31; --shadow:0 18px 50px rgba(0,0,0,.25); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.6; }
+    body, button, input { font-size:16px; }
+    button, input { font:inherit; }
+    button { cursor:pointer; }
+    a { color:inherit; text-decoration:none; }
+    :focus-visible { outline:3px solid var(--accent-2); outline-offset:3px; }
+    .skip { position:absolute; left:1rem; top:-4rem; background:var(--text); color:var(--bg); padding:.65rem 1rem; border-radius:8px; z-index:20; }
+    .skip:focus { top:1rem; }
+    .shell { width:min(1160px, calc(100% - 40px)); margin:auto; }
+    .topbar { border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--bg) 92%, transparent); position:sticky; top:0; z-index:10; backdrop-filter:blur(14px); }
+    .nav { height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; font-family:var(--serif); font-size:20px; font-weight:bold; letter-spacing:.04em; }
+    .brand-mark { width:34px; height:34px; border-radius:12px 12px 12px 4px; background:var(--accent); color:#fff; display:grid; place-items:center; font-family:var(--serif); font-size:20px; }
+    .nav-links { display:flex; align-items:center; gap:28px; color:var(--muted); font-size:14px; }
+    .nav-links a:hover, .nav-links a.active { color:var(--accent); }
+    .actions { display:flex; align-items:center; gap:8px; }
+    .icon-btn, .menu-btn { border:1px solid var(--line); background:var(--surface); color:var(--text); width:40px; height:40px; border-radius:50%; display:grid; place-items:center; }
+    .menu-btn { display:none; border-radius:10px; }
+    .icon-btn svg, .menu-btn svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; }
+    .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:70px; padding:92px 0 76px; align-items:center; }
+    .eyebrow { color:var(--accent); font-size:13px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+    h1, h2, h3, p { margin-top:0; }
+    h1 { font: bold clamp(42px, 6vw, 72px)/1.08 var(--serif); letter-spacing:-.045em; margin:16px 0 24px; max-width:650px; }
+    .hero-copy { color:var(--muted); max-width:510px; font-size:18px; }
+    .hero-art { min-height:330px; border-radius:40% 18% 42% 20%; background:linear-gradient(145deg, var(--accent) 0 45%, #d8a35d 45% 63%, #e9d8af 63%); position:relative; overflow:hidden; box-shadow:var(--shadow); }
+    .hero-art:before, .hero-art:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.55); border-radius:50%; }
+    .hero-art:before { width:270px; height:270px; left:-42px; bottom:-84px; }
+    .hero-art:after { width:390px; height:390px; right:-150px; top:-140px; }
+    .art-note { position:absolute; right:28px; bottom:24px; background:rgba(255,255,255,.86); color:#273d32; padding:13px 17px; border-radius:12px; font:italic 15px var(--serif); box-shadow:0 8px 22px rgba(30,40,30,.12); }
+    .section-head { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:26px; }
+    .section-head h2 { font: bold 30px/1.2 var(--serif); margin:0; }
+    .section-head p { color:var(--muted); margin:6px 0 0; font-size:14px; }
+    .featured { padding-bottom:78px; }
+    .featured-card { display:grid; grid-template-columns:1fr 1.1fr; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); min-height:330px; }
+    .featured-image { background:linear-gradient(120deg, #bfd9c3, #5f9478 52%, #294f43); position:relative; min-height:280px; }
+    .featured-image:before { content:"山与风的练习"; position:absolute; inset:0; display:grid; place-items:center; color:rgba(255,255,255,.8); font:italic 30px var(--serif); transform:rotate(-8deg); }
+    .featured-body { padding:42px 46px; display:flex; flex-direction:column; align-items:flex-start; }
+    .tag { color:var(--accent); font-size:13px; font-weight:750; }
+    .featured-body h3 { font: bold 31px/1.3 var(--serif); margin:14px 0 12px; }
+    .featured-body p { color:var(--muted); margin-bottom:22px; }
+    .meta { color:var(--muted); font-size:13px; display:flex; gap:13px; align-items:center; flex-wrap:wrap; }
+    .meta span + span:before { content:"·"; margin-right:13px; color:var(--line); }
+    .read-link { color:var(--accent); font-weight:700; margin-top:auto; padding-top:14px; }
+    .read-link:after { content:"  →"; transition:margin .2s; }
+    .read-link:hover:after { margin-left:5px; }
+    .library { padding-bottom:100px; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:25px; flex-wrap:wrap; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; }
+    .filter { border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--muted); padding:8px 16px; font-size:13px; }
+    .filter:hover, .filter.selected { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .search { position:relative; width:min(270px,100%); }
+    .search svg { position:absolute; left:13px; top:12px; width:17px; stroke:var(--muted); fill:none; stroke-width:2; }
+    .search input { width:100%; padding:10px 14px 10px 39px; border:1px solid var(--line); border-radius:999px; color:var(--text); background:var(--surface); outline:none; }
+    .search input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+    .posts { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+    .post { background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform .2s, box-shadow .2s; }
+    .post:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .post-cover { height:145px; display:grid; place-items:center; color:rgba(255,255,255,.86); font:italic 23px var(--serif); }
+    .cover-1 { background:linear-gradient(135deg,#c97855,#73473c); } .cover-2 { background:linear-gradient(135deg,#8d9d62,#324c45); } .cover-3 { background:linear-gradient(135deg,#b8a1d0,#51426b); } .cover-4 { background:linear-gradient(135deg,#d2a269,#754d37); } .cover-5 { background:linear-gradient(135deg,#6e9da4,#31525a); } .cover-6 { background:linear-gradient(135deg,#d99b78,#72505c); }
+    .post-body { padding:20px; display:flex; flex-direction:column; flex:1; }
+    .post h3 { font: bold 20px/1.4 var(--serif); margin:9px 0 8px; }
+    .post p { color:var(--muted); font-size:14px; margin-bottom:18px; }
+    .post .meta { margin-top:auto; }
+    .empty { display:none; color:var(--muted); text-align:center; padding:40px; grid-column:1/-1; }
+    .footer { border-top:1px solid var(--line); padding:28px 0 38px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; gap:15px; }
+    .reader { display:none; padding:60px 0 110px; max-width:760px; margin:auto; }
+    .reader.visible { display:block; }
+    .home.hidden { display:none; }
+    .back { border:0; background:none; padding:0; color:var(--accent); font-weight:700; margin-bottom:40px; }
+    .reader h1 { font-size:clamp(38px,6vw,60px); margin-bottom:18px; }
+    .reader .lead { color:var(--muted); font-size:19px; margin:28px 0 40px; }
+    .reader-progress { position:fixed; top:75px; left:0; height:3px; background:var(--accent-2); width:0; z-index:11; transition:width .1s; }
+    .article-copy { font:18px/2 var(--serif); }
+    .article-copy p { margin-bottom:1.35em; }
+    .article-copy h2 { font: bold 29px/1.3 var(--serif); margin:1.5em 0 .55em; }
+    .quote { border-left:3px solid var(--accent); padding:7px 0 7px 22px; margin:30px 0; color:var(--accent); font-style:italic; font-size:22px; }
+    .reader-actions { display:flex; gap:10px; margin:28px 0 48px; }
+    .small-btn { border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:999px; padding:8px 14px; font-size:13px; }
+    .small-btn.saved { color:var(--accent); border-color:var(--accent); }
+    @media (max-width: 760px) {
+      .shell { width:min(100% - 30px, 560px); } .nav { height:66px; } .nav-links { display:none; position:absolute; left:15px; right:15px; top:61px; padding:10px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); flex-direction:column; align-items:stretch; gap:0; }
+      .nav-links.open { display:flex; } .nav-links a { padding:12px 14px; } .menu-btn { display:grid; } .hero { grid-template-columns:1fr; padding:57px 0 62px; gap:35px; } .hero-art { min-height:220px; } h1 { font-size:48px; } .featured-card { grid-template-columns:1fr; } .featured-image { min-height:200px; } .featured-body { padding:28px 25px; } .featured-body h3 { font-size:26px; } .toolbar { align-items:stretch; } .search { width:100%; } .posts { grid-template-columns:1fr; } .post-cover { height:170px; } .footer { flex-direction:column; } .reader { padding-top:40px; } .reader h1 { font-size:40px; } .article-copy { font-size:17px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <div class="reader-progress" id="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="主导航">
+      <a class="brand" href="#" aria-label="微光札记首页"><span class="brand-mark" aria-hidden="true">微</span>微光札记</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#精选">精选</a><a href="#文章">文章</a><a href="#关于">关于</a>
+      </div>
+      <div class="actions"><button class="icon-btn" id="themeBtn" type="button" aria-label="切换深色模式" title="切换深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></button><button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="home" id="home">
+      <section class="hero shell" aria-labelledby="heroTitle">
+        <div><div class="eyebrow">A quiet place for bright ideas</div><h1 id="heroTitle">在复杂世界里，<br><em>保持好奇。</em></h1><p class="hero-copy">这里是微光札记。我们记录技术、设计与日常生活里那些值得慢下来想一想的事。</p></div>
+        <div class="hero-art" role="img" aria-label="绿色山谷与金色天空的抽象插画"><span class="art-note">「慢一点，也是一种抵达。」</span></div>
+      </section>
+      <section class="featured shell" id="精选" aria-labelledby="featuredTitle">
+        <div class="section-head"><div><h2 id="featuredTitle">本期精选</h2><p>一篇值得留出完整下午的文章</p></div></div>
+        <article class="featured-card">
+          <div class="featured-image" role="img" aria-label="山间与风的抽象插画"></div>
+          <div class="featured-body"><span class="tag">生活方式 · 12 分钟阅读</span><h3>把注意力还给自己：一份低噪音生活指南</h3><p>我们每天接收数以万计的信息，却很少真正听见自己的声音。试着从几个微小的选择开始，重新安排与世界相处的距离。</p><div class="meta"><span>林默</span><span>2026 年 11 月 28 日</span></div><button class="read-link" data-post="attention" type="button">开始阅读</button></div>
+        </article>
+      </section>
+      <section class="library shell" id="文章" aria-labelledby="libraryTitle">
+        <div class="section-head"><div><h2 id="libraryTitle">全部文章</h2><p id="resultCount">共 6 篇，按最近发布排序</p></div></div>
+        <div class="toolbar"><div class="filters" role="group" aria-label="按分类筛选"><button class="filter selected" data-filter="全部" type="button">全部</button><button class="filter" data-filter="设计" type="button">设计</button><button class="filter" data-filter="技术" type="button">技术</button><button class="filter" data-filter="生活" type="button">生活</button></div><label class="search"><span class="sr-only">搜索文章</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="搜索文章..." autocomplete="off"></label></div>
+        <div class="posts" id="posts">
+          <article class="post" data-category="技术" data-title="把复杂的事情讲简单"><div class="post-cover cover-1" aria-hidden="true">清晰表达</div><div class="post-body"><span class="tag">技术</span><h3>把复杂的事情讲简单</h3><p>好的解释不是删掉细节，而是给细节找到一条通往理解的路。</p><div class="meta"><span>8 分钟</span><span>12 月 02 日</span></div><button class="read-link" data-post="clarity" type="button">阅读全文</button></div></article>
+          <article class="post" data-category="生活" data-title="一张桌子如何改变一天"><div class="post-cover cover-2" aria-hidden="true">日常之美</div><div class="post-body"><span class="tag">生活</span><h3>一张桌子如何改变一天</h3><p>整理空间的过程，也许正是我们重新整理内心秩序的过程。</p><div class="meta"><span>6 分钟</span><span>11 月 24 日</span></div><button class="read-link" data-post="desk" type="button">阅读全文</button></div></article>
+          <article class="post" data-category="设计" data-title="留白不是空白"><div class="post-cover cover-3" aria-hidden="true">留白之间</div><div class="post-body"><span class="tag">设计</span><h3>留白不是空白</h3><p>在界面、房间和语言中，留白都在默默帮助我们呼吸。</p><div class="meta"><span>5 分钟</span><span>11 月 16 日</span></div><button class="read-link" data-post="space" type="button">阅读全文</button></div></article>
+          <article class="post" data-category="生活" data-title="散步时请把手机放远"><div class="post-cover cover-4" aria-hidden="true">去走走吧</div><div class="post-body"><span class="tag">生活</span><h3>散步时请把手机放远</h3><p>当眼睛不再寻找下一个通知，路边的树会重新变得清晰。</p><div class="meta"><span>4 分钟</span><span>11 月 08 日</span></div><button class="read-link" data-post="walk" type="button">阅读全文</button></div></article>
+          <article class="post" data-category="技术" data-title="给个人工具的一封情书"><div class="post-cover cover-5" aria-hidden="true">工具与人</div><div class="post-body"><span class="tag">技术</span><h3>给个人工具的一封情书</h3><p>工具的价值，不在于它能做多少，而在于它是否让你更像自己。</p><div class="meta"><span>9 分钟</span><span>10 月 30 日</span></div><button class="read-link" data-post="tools" type="button">阅读全文</button></div></article>
+          <article class="post" data-category="设计" data-title="颜色会记得你的情绪"><div class="post-cover cover-6" aria-hidden="true">色彩笔记</div><div class="post-body"><span class="tag">设计</span><h3>颜色会记得你的情绪</h3><p>色彩不只是装饰，它替我们保存那些难以言说的时刻。</p><div class="meta"><span>7 分钟</span><span>10 月 18 日</span></div><button class="read-link" data-post="color" type="button">阅读全文</button></div></article>
+          <p class="empty" id="empty">没有找到匹配的文章，换个关键词试试吧。</p>
+        </div>
+      </section>
+    </div>
+    <article class="reader shell" id="reader" aria-labelledby="readerTitle">
+      <button class="back" id="backBtn" type="button">← 返回文章列表</button><div class="eyebrow" id="readerTag">生活方式 · 12 分钟阅读</div><h1 id="readerTitle">把注意力还给自己</h1><div class="meta"><span>林默</span><span>2026 年 11 月 28 日</span></div><p class="lead" id="readerLead">我们每天接收数以万计的信息，却很少真正听见自己的声音。</p><div class="reader-actions"><button class="small-btn" id="saveBtn" type="button" aria-pressed="false">♡ 收藏这篇</button><button class="small-btn" id="shareBtn" type="button">↗ 分享文章</button></div><div class="article-copy" id="articleCopy"></div>
+    </article>
+  </main>
+  <footer class="footer shell" id="关于"><span>© 2026 微光札记 · 写给愿意慢下来的人</span><span>每两周，寄来一封不喧哗的信</span></footer>
+  <script>
+    const articles = {
+      attention:{tag:'生活方式 · 12 分钟阅读',title:'把注意力还给自己：一份低噪音生活指南',lead:'我们每天接收数以万计的信息，却很少真正听见自己的声音。',body:'<p>早上醒来，手还没有完全离开梦境，拇指已经熟练地划开了屏幕。消息、新闻、短视频像一群热心却吵闹的客人，未经邀请就走进了房间。</p><p>我们常把注意力当作一种无限的资源，仿佛只要足够自律，就可以同时照顾工作、社交和所有感兴趣的事。但注意力更像一束手电筒的光：它照亮这里，那里就会暂时暗下去。</p><div class="quote">真正的休息，不是换一种方式继续接收，而是允许世界暂时不需要你。</div><h2>从一个空白时段开始</h2><p>不必立刻进行一场彻底的数字断舍离。每天留出二十分钟，把通知关掉，把手机放在另一个房间，做一件不追求产出的事：泡茶、散步，或者只是看窗外的云。</p><p>刚开始你会感到不安，因为安静会把被噪音遮住的想法带回来。请对这份不安保持一点耐心。它不是空洞，而是你自己的声音正在重新调音。</p><h2>把选择权拿回来</h2><p>低噪音生活不是拒绝世界，而是重新决定什么值得进入你的世界。每一次点开、每一次回应，都可以先问自己：这是我真正想做的，还是我只是被它叫住了？</p><p>当注意力回到自己身上，时间并没有变多，但一天会开始拥有清晰的轮廓。你终于能听见风，也能听见自己。</p>'},
+      clarity:{tag:'技术 · 8 分钟阅读',title:'把复杂的事情讲简单',lead:'好的解释不是删掉细节，而是给细节找到一条通往理解的路。',body:'<p>复杂并不可怕，真正让人望而却步的是没有入口。面对一个陌生的系统，我们需要的不是更多术语，而是一盏先亮起来的小灯。</p><h2>先说它为什么重要</h2><p>任何技术都有它要解决的真实问题。先讲清楚“为什么”，再介绍“怎么做”，读者才会知道每一个细节该放在哪里。</p><p>好的表达像一张地图：它不替你走路，却会告诉你此刻在哪里、下一步可以去哪里。</p>'},
+      desk:{tag:'生活 · 6 分钟阅读',title:'一张桌子如何改变一天',lead:'整理空间的过程，也许正是我们重新整理内心秩序的过程。',body:'<p>桌面是一天开始的地方，也是注意力最容易分散的地方。留下真正要用的东西，给每件物品安排一个回家的位置，工作便少了一点寻找的摩擦。</p><p>秩序不是为了让生活看起来完美，而是让我们在疲惫时仍然有一个可以依靠的起点。</p>'},
+      space:{tag:'设计 · 5 分钟阅读',title:'留白不是空白',lead:'在界面、房间和语言中，留白都在默默帮助我们呼吸。',body:'<p>没有留白的页面会急着把所有答案一次交出来。留白给内容之间留下了关系，也给阅读者留下了选择节奏的权利。</p><p>设计不是把东西塞满，而是知道什么可以不说，什么值得被看见。</p>'},
+      walk:{tag:'生活 · 4 分钟阅读',title:'散步时请把手机放远',lead:'当眼睛不再寻找下一个通知，路边的树会重新变得清晰。',body:'<p>散步最珍贵的部分，是没有目的地抵达。把手机放远一点，脚步会慢下来，感官会恢复对细节的信任。</p><p>一片落叶、一家刚开门的店，都足以让这段路成为今天真正属于你的时间。</p>'},
+      tools:{tag:'技术 · 9 分钟阅读',title:'给个人工具的一封情书',lead:'工具的价值，不在于它能做多少，而在于它是否让你更像自己。',body:'<p>我们总在寻找功能更多的工具，却忘了工具应该为人的意图让路。一个好的个人工具，应该安静、可靠，并且在需要时恰好出现。</p><p>选择工具，其实是在选择一种工作的节奏。少一点切换，多一点连续，思想才有机会走得更远。</p>'},
+      color:{tag:'设计 · 7 分钟阅读',title:'颜色会记得你的情绪',lead:'色彩不只是装饰，它替我们保存那些难以言说的时刻。',body:'<p>有些颜色一出现，就会把人带回某个下午。颜色携带着温度、距离和时间，是视觉里最接近记忆的部分。</p><p>设计颜色时，不妨先问问它希望读者感受到什么，再去寻找那个准确的色值。</p>'}
+    };
+    const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+    const home=$('#home'), reader=$('#reader'), progress=$('#progress');
+    function openArticle(id){const a=articles[id]||articles.attention; $('#readerTag').textContent=a.tag; $('#readerTitle').textContent=a.title; $('#readerLead').textContent=a.lead; $('#articleCopy').innerHTML=a.body; home.classList.add('hidden'); reader.classList.add('visible'); progress.style.width='0'; window.scrollTo(0,0); $('#backBtn').focus();}
+    function closeArticle(){reader.classList.remove('visible'); home.classList.remove('hidden'); progress.style.width='0'; window.scrollTo(0,0);}
+    $$('[data-post]').forEach(b=>b.addEventListener('click',()=>openArticle(b.dataset.post))); $('#backBtn').addEventListener('click',closeArticle);
+    let category='全部';
+    function filterPosts(){const q=$('#search').value.trim().toLowerCase(); let count=0; $$('.post').forEach(p=>{const ok=(category==='全部'||p.dataset.category===category)&&(!q||p.dataset.title.toLowerCase().includes(q)); p.style.display=ok?'flex':'none'; if(ok)count++;}); $('#empty').style.display=count?'none':'block'; $('#resultCount').textContent=`共 ${count} 篇，按最近发布排序`;}
+    $$('.filter').forEach(b=>b.addEventListener('click',()=>{$$('.filter').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); category=b.dataset.filter; filterPosts();})); $('#search').addEventListener('input',filterPosts);
+    const root=document.documentElement; const savedTheme=localStorage.getItem('weiguang-theme'); if(savedTheme)root.dataset.theme=savedTheme; $('#themeBtn').addEventListener('click',()=>{const dark=root.dataset.theme!=='dark'; root.dataset.theme=dark?'dark':'light'; localStorage.setItem('weiguang-theme',root.dataset.theme);});
+    $('#menuBtn').addEventListener('click',()=>{const open=$('#navLinks').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded',open);}); $$('.nav-links a').forEach(a=>a.addEventListener('click',()=>{$('#navLinks').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded','false');}));
+    $('#saveBtn').addEventListener('click',e=>{const saved=e.currentTarget.classList.toggle('saved'); e.currentTarget.textContent=saved?'♥ 已收藏':'♡ 收藏这篇'; e.currentTarget.setAttribute('aria-pressed',saved);}); $('#shareBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href); $('#shareBtn').textContent='✓ 链接已复制'; setTimeout(()=>$('#shareBtn').textContent='↗ 分享文章',1800);}catch(e){$('#shareBtn').textContent='请复制当前地址';}});
+    window.addEventListener('scroll',()=>{if(!reader.classList.contains('visible'))return; const max=document.documentElement.scrollHeight-innerHeight; progress.style.width=(max>0?(scrollY/max)*100:0)+'%';});
+  </script>
+</body>
+</html>
