@@ -26,7 +26,7 @@ ensure_plugin() {
         echo "    Error: failed to list Codex plugins" >&2
         return 1
     fi
-    if printf '%s\n' "$plugin_list" | awk -v p="$plugin" '$1 == p && $2 == "installed" { found = 1 } END { exit found ? 0 : 1 }'; then
+    if printf '%s\n' "$plugin_list" | awk -v p="$plugin" '$1 == p && $2 ~ /^installed,?$/ { found = 1 } END { exit found ? 0 : 1 }'; then
         echo "    Plugin exists: $plugin"
         return 0
     fi
@@ -40,4 +40,4 @@ ensure_plugin() {
     echo "    Plugin installed: $plugin"
 }
 
-ensure_plugin "slack@openai-curated"
+ensure_plugin "slack@openai-curated-remote"
