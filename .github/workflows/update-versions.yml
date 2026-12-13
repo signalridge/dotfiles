@@ -165,6 +165,9 @@ jobs:
           github_awesome_copilot_rev=$(gh api repos/github/awesome-copilot/commits/main -q '.sha')
           softaworks_agent_toolkit_rev=$(gh api repos/softaworks/agent-toolkit/commits/main -q '.sha')
           cursor_plugins_rev=$(gh api repos/cursor/plugins/commits/main -q '.sha')
+          diagram_design_rev=$(gh api repos/cathrynlavery/diagram-design/commits/main -q '.sha')
+          archify_rev=$(gh api repos/tt-a1i/archify/commits/main -q '.sha')
+          jakubkrehel_skills_rev=$(gh api repos/jakubkrehel/skills/commits/main -q '.sha')
 
           {
             echo "nix_installer=$nix_installer"
@@ -230,6 +233,9 @@ jobs:
             echo "github_awesome_copilot_rev=$github_awesome_copilot_rev"
             echo "softaworks_agent_toolkit_rev=$softaworks_agent_toolkit_rev"
             echo "cursor_plugins_rev=$cursor_plugins_rev"
+            echo "diagram_design_rev=$diagram_design_rev"
+            echo "archify_rev=$archify_rev"
+            echo "jakubkrehel_skills_rev=$jakubkrehel_skills_rev"
           } >> "$GITHUB_OUTPUT"
       - name: Update .chezmoidata/versions.yaml
         env:
@@ -295,6 +301,9 @@ jobs:
           U_GITHUB_AWESOME_COPILOT_REV: ${{ steps.versions.outputs.github_awesome_copilot_rev }}
           U_SOFTAWORKS_AGENT_TOOLKIT_REV: ${{ steps.versions.outputs.softaworks_agent_toolkit_rev }}
           U_CURSOR_PLUGINS_REV: ${{ steps.versions.outputs.cursor_plugins_rev }}
+          U_DIAGRAM_DESIGN_REV: ${{ steps.versions.outputs.diagram_design_rev }}
+          U_ARCHIFY_REV: ${{ steps.versions.outputs.archify_rev }}
+          U_JAKUBKREHEL_SKILLS_REV: ${{ steps.versions.outputs.jakubkrehel_skills_rev }}
         run: python3 .github/scripts/update_versions.py .chezmoidata/versions.yaml
       - name: Check for changes
         id: changes
@@ -377,3 +386,6 @@ jobs:
             | github/awesome-copilot | `${{ steps.versions.outputs.github_awesome_copilot_rev }}` |
             | softaworks/agent-toolkit | `${{ steps.versions.outputs.softaworks_agent_toolkit_rev }}` |
             | cursor/plugins (pstack) | `${{ steps.versions.outputs.cursor_plugins_rev }}` |
+            | cathrynlavery/diagram-design | `${{ steps.versions.outputs.diagram_design_rev }}` |
+            | tt-a1i/archify | `${{ steps.versions.outputs.archify_rev }}` |
+            | jakubkrehel/skills | `${{ steps.versions.outputs.jakubkrehel_skills_rev }}` |

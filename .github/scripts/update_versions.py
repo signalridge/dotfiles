@@ -74,6 +74,9 @@ ENV_BY_KEY = {
     "githubAwesomeCopilotRev": "U_GITHUB_AWESOME_COPILOT_REV",
     "softaworksAgentToolkitRev": "U_SOFTAWORKS_AGENT_TOOLKIT_REV",
     "cursorPluginsRev": "U_CURSOR_PLUGINS_REV",
+    "diagramDesignRev": "U_DIAGRAM_DESIGN_REV",
+    "archifyRev": "U_ARCHIFY_REV",
+    "jakubkrehelSkillsRev": "U_JAKUBKREHEL_SKILLS_REV",
 }
 
 HEX_40_RE = re.compile(r"[0-9a-f]{40}")

@@ -22,6 +22,8 @@
   "airflow-dag-patterns" "data"
   "algorithmic-art" "design"
   "api-design-principles" "backend"
+  "archify" "design"
+  "archify-pr" "design"
   "architecture-decision-records" "dev-docs"
   "architecture-patterns" "backend"
   "async-python-patterns" "python"
@@ -30,6 +32,8 @@
   "bats-testing-patterns" "shell"
   "bazel-build-optimization" "devtools"
   "beautify-github-readme" "design"
+  "better-accessibility" "design"
+  "better-motion" "design"
   "benchmark-checklist" "devtools"
   "blast-radius" "devtools"
   "brand-guidelines" "design"
@@ -45,6 +49,7 @@
   "dbt-transformation-patterns" "data"
   "debugging-strategies" "devtools"
   "deployment-pipeline-design" "cicd"
+  "diagram-design" "design"
   "distributed-tracing" "observability"
   "doc-coauthoring" "dev-docs"
   "docs-sync-audit" "dev-docs"
@@ -54,6 +59,7 @@
   "embedding-strategies" "ai-llm"
   "error-handling-patterns" "devtools"
   "event-store-design" "backend"
+  "explain-interface" "design"
   "git-advanced-workflows" "devtools"
   "github-actions-templates" "cicd"
   "gitlab-ci-patterns" "cicd"
@@ -63,6 +69,7 @@
   "humanizer-en" "writing"
   "humanizer-ja" "writing"
   "hybrid-cloud-networking" "cloud"
+  "interface-review" "design"
   "istio-traffic-management" "cloud"
   "jupyter-notebook" "documents"
   "k8s-manifest-generator" "kubernetes"
@@ -803,6 +810,54 @@
     exact = true
     stripComponents = 4
     include = ["plugins-*/pstack/skills/{{ $skill }}/**"]
+    refreshPeriod = "168h"
+
+{{ end -}}
+
+# ------------------------------------------------------------------------------
+# Interface and diagram skills (design)
+# - cathrynlavery/diagram-design (MIT): diagram-design
+# - tt-a1i/archify (Apache-2.0): archify, archify-pr. archify-pr finds the core
+#   as its sibling ../archify, so both stay in the same category.
+# - jakubkrehel/skills (MIT): four picks for web work; the rest of the repo
+#   overlaps existing design skills.
+# ------------------------------------------------------------------------------
+[".harnesses/skills/{{ index $cat "diagram-design" }}/diagram-design"]
+    type = "archive"
+    url = "https://github.com/cathrynlavery/diagram-design/archive/{{ $.versions.diagramDesignRev }}.tar.gz"
+    exact = true
+    stripComponents = 3
+    include = ["diagram-design-*/skills/diagram-design/**"]
+    refreshPeriod = "168h"
+
+{{- $archifySkills := list
+  "archify"
+  "archify-pr"
+}}
+{{- range $skill := $archifySkills }}
+[".harnesses/skills/{{ index $cat $skill }}/{{ $skill }}"]
+    type = "archive"
+    url = "https://github.com/tt-a1i/archify/archive/{{ $.versions.archifyRev }}.tar.gz"
+    exact = true
+    stripComponents = 2
+    include = ["archify-*/{{ $skill }}/**"]
+    refreshPeriod = "168h"
+
+{{ end -}}
+
+{{- $jakubSkills := list
+  "better-accessibility"
+  "better-motion"
+  "explain-interface"
+  "interface-review"
+}}
+{{- range $skill := $jakubSkills }}
+[".harnesses/skills/{{ index $cat $skill }}/{{ $skill }}"]
+    type = "archive"
+    url = "https://github.com/jakubkrehel/skills/archive/{{ $.versions.jakubkrehelSkillsRev }}.tar.gz"
+    exact = true
+    stripComponents = 3
+    include = ["skills-*/skills/{{ $skill }}/**"]
     refreshPeriod = "168h"
 
 {{ end -}}
