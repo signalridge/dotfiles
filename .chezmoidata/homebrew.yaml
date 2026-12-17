@@ -12,7 +12,6 @@ homebrew:
       - cliclick # macOS only - GUI automation
       - awscli
       - aws-sam-cli
-      - azure-cli
       # azure-functions-core-tools@4 — installed from Azure CDN by run_onchange_after_16_azure-functions-core-tools (tap is GitHub-staff-disabled)
     private:
       - mas # Required for masApps installation
@@ -48,6 +47,7 @@ homebrew:
       - typeless
       - google-chrome
     work:
+      - azure-cli
       - dbeaver-community
       - gcloud-cli
       - keepingyouawake # menu-bar utility to keep the Mac awake
