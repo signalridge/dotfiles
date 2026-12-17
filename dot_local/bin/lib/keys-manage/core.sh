@@ -1159,9 +1159,9 @@ check_git_sync_status() {
     ssh_cmd="${GIT_SSH_COMMAND:-ssh -o BatchMode=yes -o ConnectTimeout=8}"
     run_with_timeout "$fetch_timeout" env GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="$ssh_cmd" \
         git fetch origin --quiet 2>/dev/null || {
-        log_warn "Cannot fetch from remote (offline, no access, or timeout after ${fetch_timeout}s)"
-        return 5
-    }
+            log_warn "Cannot fetch from remote (offline, no access, or timeout after ${fetch_timeout}s)"
+            return 5
+        }
 
     # Resolve upstream reference safely.
     local upstream

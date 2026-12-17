@@ -313,10 +313,10 @@ cmd_select() {
                 esac
             " \
                 --preview-window='right:50%:wrap') || {
-            rm -f "$pending_add_file" "$pending_remove_file"
-            log_warn "Cancelled"
-            return 0
-        }
+                rm -f "$pending_add_file" "$pending_remove_file"
+                log_warn "Cancelled"
+                return 0
+            }
 
         local cmd
         cmd=$(echo "$action" | awk '{print $1}')
@@ -414,9 +414,9 @@ cmd_select() {
             to_remove=$(printf '%s\n' "${removable_files[@]}" | fzf_multi_select \
                 "Tab: select to remove | Enter: confirm" \
                 "$FILE_PREVIEW") || {
-                echo ""
-                continue
-            }
+                    echo ""
+                    continue
+                }
 
             if [[ -n "$to_remove" ]]; then
                 while IFS= read -r file; do
@@ -661,10 +661,10 @@ EOF
                 --bind='ctrl-a:select-all' \
                 --bind='ctrl-d:deselect-all' \
                 --bind='ctrl-/:toggle-preview') || {
-                rm -f "$list_file"
-                log_warn "Selection cancelled"
-                return 0
-            }
+                    rm -f "$list_file"
+                    log_warn "Selection cancelled"
+                    return 0
+                }
         else
             to_add=$($pick_cmd | fzf --ansi --multi \
                 --height=50% \
@@ -675,10 +675,10 @@ EOF
                 --bind='ctrl-a:select-all' \
                 --bind='ctrl-d:deselect-all' \
                 --bind='ctrl-/:toggle-preview') || {
-                rm -f "$list_file"
-                log_warn "Selection cancelled"
-                return 0
-            }
+                    rm -f "$list_file"
+                    log_warn "Selection cancelled"
+                    return 0
+                }
         fi
 
         rm -f "$list_file"
@@ -779,9 +779,9 @@ cmd_remove() {
             fi
         " \
         --preview-window='right:50%:wrap') || {
-        log_warn "Selection cancelled"
-        return 0
-    }
+            log_warn "Selection cancelled"
+            return 0
+        }
 
     if [[ -z "$to_remove" ]]; then
         log_warn "No files selected"
