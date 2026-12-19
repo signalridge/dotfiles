@@ -7,7 +7,7 @@ versions:
   nixInstallerAarch64LinuxSha256: 9aefa60fec47b94293e6553331074466afd75080df6d8ec7d897737e7c62376a
   nixInstallerX8664LinuxSha256: 3feff37da1ddc2b08c814706b7e595aca661639a42b96643c7011a08fb3c376c
   nixVersion: v3.25.0
-  nixpkgsBootstrapRev: 082643466abda56ec087bdb1279e1e1777d9c5ca
+  nixpkgsBootstrapRev: 1e69be93f90631933f1b6cb823bc985c152d2575
   aquaInstaller: v4.2.1
   aquaInstallerSha256: 1f7d1aa992a4119ab3f36a06a9f04e128d8fd89569d8e98e5598971b4934df7c
   aquaVersion: v2.66.2
@@ -40,37 +40,37 @@ versions:
   geminiDemolabRev: 482f4ef68d6faf4daca4443aca7a63d073f8f21d
   geminiDemolabSha256: 70ad0f48a905860fa62929e41643180b99f2f07bd624ec6c0ba718808ad56199
   openaiSkillsRev: 49f948faa9258a0c61caceaf225e179651397431
-  huggingfaceSkillsRev: b6c2970abe68217cdca8236c92c1cb82cbb1b0c7
+  huggingfaceSkillsRev: a36995947892afcd42e27f168c9d9962f54ff273
   getsentrySkillsRev: c6bfe453920f579a497019f3b03e8adbf182c32d
   trailofbitsSkillsRev: c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5
-  cloudflareSkillsRev: 8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96
+  cloudflareSkillsRev: 632f781b4a1f889050af7dbf70e83375135ba1ad
   vercelLabsAgentSkillsRev: 18e8440f8e9eebe072fe1617bf19af957e942a97
   vercelLabsNextSkillsRev: c522619e45aa3492fd2bfc916b308b275eff7798
-  vercelLabsAgentBrowserRev: 879d395ebe80cb7f81d4725341d76e478bbc7844
+  vercelLabsAgentBrowserRev: 725eacb50a95c5fc43163c8e23b4bfd9c554e70a
   supabaseAgentSkillsRev: c9be0e931b7930f7d02126d04774d904c381e7d7
-  expoSkillsRev: c97d6a84c8aac50ce6ba7a61749bccdacfdbfe60
+  expoSkillsRev: 759923e0f388dbdab41d014a47fbf87a74bf6621
   microsoftSkillsRev: a50fc3f32c922763fef923d8ce4623fd5badbf73
   xSkillsRev: 95f4c6e4221f785fbf13b4a365eb44771605c431
   xurlSkillRev: 18dcb447f090667171ff23666a05d6d387e2aa73
   dailyDevSkillsRev: 61b220faf85013eb308fd7c1185e36a59e3d2408
-  opcSkillsRev: 532e23004c799894194d7c61dd5ef47b2c652f7c
+  opcSkillsRev: 0997ae72bdcc43058894ba38678eea782ae857fd
   zigDevelopmentPlaybookSkillRev: 72cab69050cc84793603ea7a9d82de367cdd104c
   rustDevelopmentPlaybookSkillRev: eea186a4c35edecd47058c62b44cf8643fc7cc07
   samberCcSkillsGolangRev: 545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf
-  affaanEccRev: bf100d562a6643406a67a0ec3c63a6b68058112f
+  affaanEccRev: 5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9
   actionbookRustSkillsRev: 5c40d3ad785193231b7d0dbfb8e1eb447e5edd94
   dpearsonSwiftSkillsRev: 0f7263c13e8617e9d07bb63887c214120320e8d4
   effectiveTypescriptRev: d754db2077d71ae1e2b57bf50ae7bc565067a2e0
   bobmatnycMpmSkillsRev: 718070a7d622921b01687799a1f9613f36c6f615
   humanizerEnRev: a7d8ee075f06e624024beac0d4485b179a5e16ab
   humanizerJaRev: 1b850cfe8529f7836025b2edd15b3d64447f8fb6
-  quAiWeiRev: bbf8d75083f74f4e6591b1ebde77ee88b3e277ea
+  quAiWeiRev: 1e74d53a86e5ad82debf8bebc89ed5e76bb858c7
   drawioSkillRev: 89ff88cb27cd876d9085071d4f73c2502d0492e4
-  beautifyGithubReadmeSkillRev: ef7d9daf876d7abe70857e5ca26ca8b111550845
-  mattpocockSkillsRev: 0cf239c83ccd814b53e8d526dd7bef0e9a49aca3
-  githubAwesomeCopilotRev: 66ba5f9707b703ba5e699f5361e29ec86040b580
+  beautifyGithubReadmeSkillRev: dbd18b6070ccbed50cd4d9d31fc051f6b4641a65
+  mattpocockSkillsRev: 349eb107553f051004ac8fb48323ba4e0e804193
+  githubAwesomeCopilotRev: ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
   softaworksAgentToolkitRev: 3027f20f3181758385a1bb8c022d4041dfb4de84
-  cursorPluginsRev: 21fd23b108e61ccfbc99f48a07a3168dbec8e052
-  diagramDesignRev: f2013f5efdaedc65706aaf4fecedce7687c1223e
-  archifyRev: 694919b8b402137380e97b4f65f0f9ae244cf622
+  cursorPluginsRev: 37a77f767cd0a409a746e00bff005f6a9166d218
+  diagramDesignRev: ff5f21a83c6d9376c111024d0fa8f375c01627fd
+  archifyRev: b05877ee517da09a838e78574811d0fa4dd85945
   jakubkrehelSkillsRev: f8457b0f6c786ae1342d20ecd85ef8e332d652a2
