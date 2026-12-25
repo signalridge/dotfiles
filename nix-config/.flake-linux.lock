@@ -45,11 +45,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797395903,
-        "narHash": "sha256-NUTsEEzhbxmVXjOteibjNwdnoheilVtasPA1XmMPKQ4=",
+        "lastModified": 1797781685,
+        "narHash": "sha256-YSiQF8WzzGFZPb75ntYJ7eZMb9sdf/7RvZiIbEuSXpg=",
         "owner": "signalridge",
         "repo": "nur-packages",
-        "rev": "d8a6f65874e3a33929195cab433f5c124cd5c333",
+        "rev": "917fb545ed696b3d4d059fdb8fdd3346db5aeba0",
         "type": "github"
       },
       "original": {
