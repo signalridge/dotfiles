@@ -7,7 +7,7 @@ versions:
   nixInstallerAarch64LinuxSha256: 9aefa60fec47b94293e6553331074466afd75080df6d8ec7d897737e7c62376a
   nixInstallerX8664LinuxSha256: 3feff37da1ddc2b08c814706b7e595aca661639a42b96643c7011a08fb3c376c
   nixVersion: v3.26.0
-  nixpkgsBootstrapRev: 1e69be93f90631933f1b6cb823bc985c152d2575
+  nixpkgsBootstrapRev: c6886d43ba48ee635b6fdd0959ce725b4d72efd2
   aquaInstaller: v4.2.1
   aquaInstallerSha256: 1f7d1aa992a4119ab3f36a06a9f04e128d8fd89569d8e98e5598971b4934df7c
   aquaVersion: v2.66.7
@@ -31,8 +31,8 @@ versions:
   cursorAgentDarwinX64Sha256: 0299749f699ec2ad2f72f269c205e071cbad51696e09e8e2012fdb716ca5a59a
   cursorAgentLinuxArm64Sha256: 9e4036633c7f34754a335156876a5bd257c97387e8f2de39277205ecbaaa004d
   cursorAgentLinuxX64Sha256: a3e30342107d18925ec8f0caaddfdaea187ea05b7d8498259c34e3bbb5635094
-  claudeWshobsonAgentsRev: a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5
-  claudeWshobsonAgentsSha256: 166c6bf46a3e8eb07c54f5644005f08470a904ac807d395438afa8656ca94925
+  claudeWshobsonAgentsRev: 6bd882757248cbe78282d8625b61fec169bf3045
+  claudeWshobsonAgentsSha256: ca36d65081fa2eecf5308862725fec37cac32d0d7ce0e9c75c0b12663393560d
   claudeAnthropicsSkillsRev: 719bc4d770751e89b8937629f83a2f87bcdef070
   claudeAnthropicsSkillsSha256: 3cce505f5f3ef363856f38535b31374ffff6508a323cfa0c6383a27b7f13e6ae
   claudeBaoyuSkillsRev: bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c
@@ -46,7 +46,7 @@ versions:
   cloudflareSkillsRev: 632f781b4a1f889050af7dbf70e83375135ba1ad
   vercelLabsAgentSkillsRev: 18e8440f8e9eebe072fe1617bf19af957e942a97
   vercelLabsNextSkillsRev: c522619e45aa3492fd2bfc916b308b275eff7798
-  vercelLabsAgentBrowserRev: 335ab46ba904ae5f899f7024edbcd93d2464e705
+  vercelLabsAgentBrowserRev: e461e8e92fc8b90d1952259f52b0351045ee6594
   supabaseAgentSkillsRev: c9be0e931b7930f7d02126d04774d904c381e7d7
   expoSkillsRev: 759923e0f388dbdab41d014a47fbf87a74bf6621
   microsoftSkillsRev: a50fc3f32c922763fef923d8ce4623fd5badbf73
@@ -72,5 +72,5 @@ versions:
   softaworksAgentToolkitRev: 3027f20f3181758385a1bb8c022d4041dfb4de84
   cursorPluginsRev: 3f7f415a493a0d5d42c8a178469f0146e8e7f6a1
   diagramDesignRev: aadb0331b392a43329d6bae45f5976e22a519a24
-  archifyRev: f12ba73ab145b6461fd81f23adfa4c603d2d16f8
+  archifyRev: 61a8366a3cb50b2c6c69a0b9570adce324bcce15
   jakubkrehelSkillsRev: 2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a
