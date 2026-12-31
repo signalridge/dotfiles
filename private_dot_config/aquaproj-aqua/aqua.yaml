@@ -26,7 +26,7 @@ packages:
   # sing-box CLI on Linux: the replacement for gost's ad-hoc SOCKS/HTTP servers,
   # TCP/UDP forwards and proxy chains. macOS gets it from nix-config/modules/
   # sing-box.nix instead (its LaunchDaemon runs that build).
-  - name: SagerNet/sing-box@v1.14.11
+  - name: SagerNet/sing-box@v1.14.12
     registry: third-party
   # Relay / server side of the EasyTier exits (shadowsocks-rust, Hysteria2,
   # realm). Work machines only consume the exits, so .chezmoiignore skips this
@@ -36,14 +36,14 @@ packages:
   # Google Antigravity CLI (`agy`). Installed via aqua instead of the vendor's
   # `curl | bash` installer, which writes ~/.local/bin/agy and rewrites shell
   # profiles (PATH + alias purging) outside chezmoi's control.
-  - name: google-antigravity/antigravity-cli@1.6.4
+  - name: google-antigravity/antigravity-cli@1.6.5
   - name: nektos/act@v0.2.99
   - name: asciinema/asciinema@v3.2.1
   - name: atuinsh/atuin@v18.29.0
   - name: axodotdev/cargo-dist@v0.34.0 # `dist` — was a live-only cargo install
   - name: EmbarkStudios/cargo-deny@0.22.3 # `cargo deny check` (licenses, advisories, duplicates)
   - name: rui314/mold@v3.1.0 # fast linker for Rust builds (used via cargo-slot RUSTFLAGS, not globally)
-  - name: nextest-rs/nextest/cargo-nextest@cargo-nextest-0.9.154 # was a live-only cargo install
+  - name: nextest-rs/nextest/cargo-nextest@cargo-nextest-0.9.155 # was a live-only cargo install
   - name: sharkdp/bat@v0.27.0
   - name: eth-p/bat-extras@v2024.08.24
     # aqua update can downgrade to v20200408 due semver ordering;
@@ -57,12 +57,12 @@ packages:
   # first (`aqua i -t bootstrap`), then use it to put Go/Rust on PATH before
   # the full install — letting source-build backends (cargo/go_install, e.g.
   # eza/tokei/gopls) compile on a fresh machine.
-  - name: jdx/mise@v2026.12.19
+  - name: jdx/mise@v2026.12.21
     tags:
       - bootstrap
   - name: muesli/duf@v0.9.1
   - name: bootandy/dust@v1.2.8
-  - name: dandavison/delta@0.25.0
+  - name: dandavison/delta@0.26.2
   - name: Wilfred/difftastic@0.72.0
   # Darwin uses Cargo for eza. Track crates.io releases directly: GitHub tag
   # v0.23.5 existed before its crate, which made aqua's Cargo install impossible.
@@ -81,7 +81,7 @@ packages:
   - name: x-motemen/ghq@v1.12.0
   - name: gitlab.com/gitlab-org/cli@v1.99.0 # glab
   - name: git-lfs/git-lfs@v3.8.1
-  - name: charmbracelet/glow@v3.1.0
+  - name: charmbracelet/glow@v3.1.1
   - name: carapace-sh/carapace-bin@v1.8.6
   - name: jqlang/jq@jq-1.8.2
   - name: ynqa/jnv@v0.7.1
@@ -104,12 +104,12 @@ packages:
   - name: phiresky/ripgrep-all@v0.10.10
   - name: chmln/sd@v1.1.0
   - name: ducaale/xh@v0.26.3
-  - name: watchexec/watchexec@v2.9.1
+  - name: watchexec/watchexec@v2.10.0
   - name: starship/starship@v1.28.1
   - name: JohnnyMorganz/StyLua@v2.7.0
   - name: Kampfkarren/selene@0.33.0
   - name: crate-ci/typos@v1.53.0
-  - name: zizmorcore/zizmor@v1.33.1
+  - name: zizmorcore/zizmor@v1.34.0
   - name: gitleaks/gitleaks@v8.30.1
   - name: koalaman/shellcheck@v0.12.0
   - name: mvdan/sh@v3.15.0
