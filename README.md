@@ -136,8 +136,12 @@ Where things are declared:
   Linux); its `Egress` selector picks an exit (`.chezmoidata/sing-box.yaml`, script `24`).
 - **JAIST VPN**: an OpenConnect endpoint in the patched sing-box with
   `openconnect-auto`/`openconnect-login` (script `25`, non-work machines).
-- **bastion**: a hand-deployed relay and STUN server; `bastion-import` stores its
-  sing-box outbounds in gopass.
+- **Dual bastions**: sync gopass (`easytier/bastion-host` and optional
+  `easytier/bastion-secondary` for peers and STUN) before `dot apply`. Arch allows relay fallback.
+  Pipe `ssh bastion-bwh vps-client export <device>` into `bastion-import --primary` and
+  `ssh bastion-vultr vps-client export <device>` into `bastion-import --secondary`.
+  Pick a protocol or `Auto` under `bastion`. On Macs using sing-box TUN alongside
+  Tailscale, use `tailscale set --accept-dns=false` to keep DNS on sing-box.
 
 ## AI Harnesses
 

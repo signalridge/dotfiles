@@ -20,8 +20,8 @@
                   EasyTier otherwise (nix-config/modules/sing-box.nix.tmpl,
                   .chezmoitemplates/sing-box/mesh-follow.sh); a hand-picked
                   value holds until Egress changes.
-         bastion  how to reach the bastion: Reality (default), Hysteria2 or
-                  AnyTLS, picked by hand (no automatic switching).
+         bastion  Reality (single-server default), Hysteria2 or AnyTLS.
+                  With a second server, default to Auto on a fresh install.
                   "bastion" (gopass sing-box/bastion-outbounds, bastion-import)
                   holds the outbounds tagged Reality, Hysteria2 and AnyTLS.
          <exitRoutes tag>  pinned destinations, e.g. jaist; see below.
@@ -54,6 +54,8 @@
 {{- end -}}
 {{- $exits := prepend $mesh $direct -}}
 {{- $bastion := dig "bastion" "" . -}}
+{{- $secondary := dig "secondary" "" . -}}
+{{- $extra := list -}}
 {{- $chained := dict -}}
 {{- if $bastion -}}
 {{- /* The protocol outbounds keep the tags bastion-import gives them. Each mesh
@@ -61,7 +63,21 @@
        to 10.144.144.x:1080 over its own EasyTier link), following whatever
        protocol the bastion group has selected. */ -}}
 {{-   $protocols := list "Reality" "Hysteria2" "AnyTLS" -}}
-{{-   $outbounds = append $outbounds (dict "type" "selector" "tag" "bastion" "default" "Reality" "outbounds" $protocols) -}}
+{{-   if $secondary -}}
+{{-     $names := dict "vless" "Vultr Reality" "hysteria2" "Vultr Hysteria2" "anytls" "Vultr AnyTLS" -}}
+{{-     $tags := list "Vultr Reality" "Vultr Hysteria2" "Vultr AnyTLS" -}}
+{{-     if kindIs "string" $secondary -}}
+{{-       $extra = append $extra $secondary -}}
+{{-     else -}}
+{{-       range $secondary -}}
+{{-         $_ := set . "tag" (index $names .type) -}}
+{{-         $extra = append $extra . -}}
+{{-       end -}}
+{{-     end -}}
+{{-     $extra = append $extra (dict "type" "urltest" "tag" "Auto" "outbounds" (concat $protocols $tags) "url" "https://www.gstatic.com/generate_204" "interval" "3m" "tolerance" 80) -}}
+{{-     $protocols = concat (append $protocols "Auto") $tags -}}
+{{-   end -}}
+{{-   $outbounds = append $outbounds (dict "type" "selector" "tag" "bastion" "default" (ternary "Auto" "Reality" (not (not $secondary))) "outbounds" $protocols) -}}
 {{-   if kindIs "string" $bastion -}}
 {{-     $outbounds = append $outbounds $bastion -}}
 {{-   else -}}
@@ -293,7 +309,7 @@
       "log" (dict "level" "warn" "timestamp" true)
       "dns" $dns
       "inbounds" $inbounds
-      "outbounds" $outbounds
+      "outbounds" (concat $outbounds $extra)
       "route" $route
       "experimental" (dict
         "cache_file" (dict "enabled" true)

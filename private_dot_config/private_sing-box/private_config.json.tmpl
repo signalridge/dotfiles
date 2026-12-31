@@ -5,7 +5,11 @@
 {{- if not (and $password $secret) }}{{ fail "missing gopass easytier/exit-ss-password or sing-box/clash-api-secret" }}{{ end -}}
 {{- $bastion := "" -}}
 {{- if stat (joinPath .chezmoi.homeDir ".local/share/gopass/stores/root/sing-box/bastion-outbounds.age") -}}
-{{-   $bastion = output (includeTemplate "gopass/command.tmpl" .) "show" "-o" "sing-box/bastion-outbounds" | trim | fromJson -}}
+{{-   $bastion = output (includeTemplate "gopass/command.tmpl" .) "show" "-o" "sing-box/bastion-outbounds" | trim | mustFromJson -}}
 {{- end }}
-{{ includeTemplate "sing-box/config.tmpl" (dict "root" . "password" $password "secret" $secret "bastion" $bastion) }}
+{{- $secondary := "" -}}
+{{- if and $bastion (stat (joinPath .chezmoi.homeDir ".local/share/gopass/stores/root/sing-box/bastion-secondary.age")) -}}
+{{-   $secondary = output (includeTemplate "gopass/command.tmpl" .) "show" "-o" "sing-box/bastion-secondary" | trim | mustFromJson -}}
+{{- end -}}
+{{ includeTemplate "sing-box/config.tmpl" (dict "root" . "password" $password "secret" $secret "bastion" $bastion "secondary" $secondary) }}
 {{- end }}

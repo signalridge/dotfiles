@@ -77,14 +77,6 @@ if [[ ! -c /dev/net/tun ]]; then
     echo "    Skipped (/dev/net/tun missing; load the tun module)" >&2
     exit 0
 fi
-mkdir -p "$(dirname "$GCROOT")"
-out="$(nix build "$HOME/nix-config#easytier" --out-link "$GCROOT" --print-out-paths)"
-core="${out}/bin/easytier-core"
-if [[ "$core" != /nix/store/* || ! -x "$core" ]]; then
-    echo "    Unexpected easytier build output: ${out}" >&2
-    exit 1
-fi
-
 render_unit() {
     cat <<EOF
 # Managed by chezmoi (.chezmoiscripts/run_after_23_easytier-node.sh); edits are overwritten.
@@ -101,13 +93,13 @@ EnvironmentFile=${ENV_FILE}
 ExecStart=${core} \\
   --hostname {{ .hostname }} \\
   --ipv4 {{ $et.ip }}/{{ index (splitList "/" .easytier.network) 1 }} \\
-  --peers tcp://{{ $et.bastion }}:{{ .easytier.bastion.peerPort }} \\
+  --peers{{ range reverse $et.bastions }} tcp://{{ . }}:{{ $.easytier.bastion.peerPort }}{{ end }} \\
   --listeners{{ range .easytier.listeners }} {{ . }}{{ end }} \\
-  --stun-servers{{ range .easytier.bastion.stunPorts }} {{ $et.bastion }}:{{ . }}{{ end }} \\
+  --stun-servers{{ range $host := reverse $et.bastions }}{{ range $.easytier.bastion.stunPorts }} {{ $host }}:{{ . }}{{ end }}{{ end }} \\
   --default-protocol udp \\
   --disable-tcp-hole-punching true \\
   --private-mode true \\
-  --p2p-only true \\
+  --p2p-only {{ not (has $et.name .easytier.relayMembers) }} \\
   --enable-quic-proxy true \\
   --enable-kcp-proxy true \\
   --rpc-portal 127.0.0.1:15888 \\
@@ -150,8 +142,35 @@ TasksMax=64
 WantedBy=multi-user.target
 EOF
 }
+# The temporary migration override pins ExecStart to the old Nix store path.
+# Keep it and its GC root until the managed unit covers the same settings.
+override="$UNIT.d/60-dual-bastion.conf"
+check_override=false
+if [[ -e "$override" ]]; then
+    # Compare the full override, folding the base unit's continued lines.
+    expected_override() {
+        printf '[Service]\nExecStart=\n'
+        render_unit | awk '/^ExecStart=/ { active=1 }
+            active { if ($NF == "\\") NF--; else active=0; $1=$1; printf "%s%s", $0, (active ? " " : "\n") }'
+    }
+    check_override=true
+    core="$(awk -F= '/^ExecStart=/{split($2,a," "); print a[1]}' "$UNIT")"
+    if [[ -e "$override.bak" || "$core" != /nix/store/*/bin/easytier-core ]] ||
+        ! cmp -s <(expected_override) <(awk '{$1=$1; print}' "$override"); then
+        echo "    Refusing to replace $override: sync gopass and check EasyTier settings first" >&2
+        exit 1
+    fi
+fi
+mkdir -p "$(dirname "$GCROOT")"
+out="$(nix build "$HOME/nix-config#easytier" --out-link "$GCROOT" --print-out-paths)"
+core="${out}/bin/easytier-core"
+if [[ "$core" != /nix/store/* || ! -x "$core" ]]; then
+    echo "    Unexpected easytier build output: ${out}" >&2
+    exit 1
+fi
+
 unit_changed=true
-cmp -s <(render_unit) "$UNIT" 2>/dev/null && unit_changed=false
+[[ "$check_override" == false ]] && cmp -s <(render_unit) "$UNIT" 2>/dev/null && unit_changed=false
 running=true
 systemctl is-active --quiet easytier.service || running=false
 needs_sudo=false
@@ -195,6 +214,9 @@ fi
 if [[ "$unit_changed" == true ]]; then
     # shellcheck disable=SC2016 # expanded by the root shell, not here
     render_unit | sudo /bin/sh -c 'cat >"$1.tmp" && chmod 644 "$1.tmp" && mv -f "$1.tmp" "$1"' sh "$UNIT"
+    if [[ "$check_override" == true ]]; then
+        sudo mv "$override" "$override.bak"
+    fi
     sudo systemctl daemon-reload
     sudo systemctl enable --quiet easytier.service
     echo "    Installed ${UNIT} -> ${core}"

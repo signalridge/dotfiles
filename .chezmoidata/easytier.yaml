@@ -12,13 +12,13 @@
 #   both:  .chezmoiscripts/run_after_23_easytier-node.sh.tmpl (credentials from
 #          gopass; sudo only when something changed)
 #
-# Credentials and the bastion address are NOT here: gopass easytier/network-name,
-# easytier/network-secret and easytier/bastion-host (shared by all nodes, incl. the bastion relay and the
-# NAS container, which are deployed outside this repo).
+# Credentials and bastion addresses are NOT here: gopass easytier/network-name,
+# easytier/network-secret, easytier/bastion-host and easytier/bastion-secondary.
+# The bastions and NAS container are deployed outside this repo.
 easytier:
   network: 10.144.144.0/24
   # Bastion (private-mode relay/discovery + STUN). This repo is public, so its
-  # address is NOT here: gopass easytier/bastion-host, read at render time by
+  # addresses are in gopass, read at render time by
   # .chezmoitemplates/easytier/role.tmpl.
   bastion:
     peerPort: 11010 # tcp://<bastion-host>:11010
@@ -57,6 +57,8 @@ easytier:
   # Plain members with a fixed virtual IP and no exit proxy (Linux machines
   # whose chezmoi data sets `easytierMember = "<name>"`, or hand-deployed
   # nodes). Not offered in sing-box's Egress.
+  # Allow native relaying for SSH when direct hole punching fails.
+  relayMembers: [arch]
   members:
     arch: 10.144.144.5 # Arch dev VM on pve (easytierMember = "arch")
     win: 10.144.144.6 # Windows 11 test VM on pve, deployed outside this repo

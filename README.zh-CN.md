@@ -131,8 +131,12 @@ nix-darwin 和 Git 相关 recipe。在源码目录中运行 `pre-commit run --al
   由 `Egress` 选择器挑选出口（`.chezmoidata/sing-box.yaml`，脚本 `24`）。
 - **JAIST VPN**：补丁版 sing-box 中的 OpenConnect 端点，配合
   `openconnect-auto`/`openconnect-login`（脚本 `25`，仅非工作机）。
-- **bastion**：手动部署的中继和 STUN 服务器；`bastion-import` 把它的 sing-box
-  outbound 存入 gopass。
+- **双 bastion**：gopass 的 `easytier/bastion-host` 和可选的 `easytier/bastion-secondary`
+  提供组网和 STUN 地址。先同步各机密钥库，再运行 `dot apply`。arch 允许中继，出口机保持 P2P-only。
+  分别使用 `ssh bastion-bwh vps-client export <device> | bastion-import --primary` 和
+  `ssh bastion-vultr vps-client export <device> | bastion-import --secondary` 更新两组代理。
+  在 `bastion` 组手动选择线路或选择 `Auto`。Mac 使用 sing-box TUN 时，
+  如果保留 Tailscale 内网，使用 `tailscale set --accept-dns=false` 避免公网 DNS 冲突。
 
 ## AI Harness
 

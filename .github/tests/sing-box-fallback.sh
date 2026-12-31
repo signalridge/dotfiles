@@ -62,3 +62,52 @@ render_config
 jq -e '[.outbounds[] | select(.tag == "jaist auto")] | length == 0' "$temporary/config.json" >/dev/null
 jq -c -f .chezmoitemplates/sing-box/failover-routes.jq "$temporary/config.json" | jq -se 'map(.tag) == ["jaist","jaist login"] and all(.auto == ["gpuserver","nas"])' >/dev/null
 printf 'ok - %s: incomplete credentials retain existing mesh failover\n' "$platform"
+
+# Exercise the real import and both renderers without reading or writing user keys.
+mkdir -p "$temporary/.bootstrap"
+cat >"$temporary/.bootstrap/gopass" <<'SH'
+#!/bin/bash
+set -eu
+case "$1" in
+    show) cat "$HOME/.local/share/gopass/stores/root/$3.age" ;;
+    insert) cat >"$HOME/.local/share/gopass/stores/root/$4.age" ;;
+    *) exit 1 ;;
+esac
+SH
+chmod +x "$temporary/.bootstrap/gopass"
+export PATH="$temporary/.bootstrap:$PATH"
+export HOME="$temporary"
+export DOTFILES_SKIP_BOOTSTRAP_HOOK=1
+printf '%s\n' 192.0.2.1 >"$store/easytier/bastion-host.age"
+printf '%s\n' 192.0.2.2 >"$store/easytier/bastion-secondary.age"
+printf '%s\n' fixture >"$store/sing-box/clash-api-secret.age"
+printf '%032d\n' 0 >"$store/easytier/exit-ss-password.age"
+jq -n '["vless","hysteria2","anytls"] | map({type:.,server:"example.org",server_port:443,tls:{server_name:"example.org"}})' >"$temporary/export"
+for slot in primary secondary; do
+    bash dot_local/bin/executable_bastion-import "--$slot" "$temporary/export" >/dev/null
+done
+if bash dot_local/bin/executable_bastion-import "$temporary/export" 2>/dev/null; then exit 1; fi
+prefix="$prefix{{- \$_ := set \$ctx.chezmoi \"sourceDir\" \"$temporary\" -}}"
+if [ "$platform" = darwin ]; then
+    chezmoi execute-template --source . "$prefix{{ includeTemplate \".chezmoiscripts/run_after_24_sing-box.sh.tmpl\" \$ctx }}" >"$temporary/render"
+    # Stop before installation, validation here uses fixture credentials.
+    awk '/^config=/{exit} {print}' "$temporary/render" >"$temporary/prepare"
+    (
+        source "$temporary/prepare" >/dev/null
+        render_config
+    ) >"$temporary/dual.json"
+    jq -e 'any(.route.rules[]; .outbound=="Direct" and (.ip_cidr // [] | index("192.0.2.2/32")))' "$temporary/dual.json" >/dev/null
+else
+    prefix="$prefix{{- \$_ := set \$ctx \"easytierMember\" \"arch\" -}}"
+    chezmoi execute-template --source . "$prefix{{ includeTemplate \"private_dot_config/private_sing-box/private_config.json.tmpl\" \$ctx }}" >"$temporary/dual.json"
+    chezmoi execute-template --source . "$prefix{{ includeTemplate \".chezmoiscripts/run_after_23_easytier-node.sh.tmpl\" \$ctx }}" >"$temporary/unit"
+    grep -q -- '--p2p-only false' "$temporary/unit"
+    grep -q -- '--peers tcp://192.0.2.2:11010 tcp://192.0.2.1:11010' "$temporary/unit"
+fi
+jq -e '
+    (.outbounds | map(.tag)) as $tags |
+    any(.outbounds[]; .tag=="bastion" and .type=="selector" and .default=="Auto" and (.outbounds|length)==7 and (.outbounds - $tags == [])) and
+    any(.outbounds[]; .tag=="Auto" and .type=="urltest" and (.outbounds|unique|length)==6 and (.outbounds - $tags == [])) and
+    ([.outbounds[] | select(.tag|startswith("Vultr ")) | select(.server=="192.0.2.2" and .tls.server_name=="example.org")] | length)==3
+' "$temporary/dual.json" >/dev/null
+printf 'ok - %s: independent bastion imports, six protocols and Auto\n' "$platform"

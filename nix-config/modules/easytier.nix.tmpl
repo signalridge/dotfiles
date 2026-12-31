@@ -52,9 +52,9 @@ in
       exec ${easytier}/bin/easytier-core \
         --hostname {{ .hostname }} \
         --dhcp true \
-        --peers tcp://{{ $et.bastion }}:{{ .easytier.bastion.peerPort }} \
+        --peers{{ range $et.bastions }} tcp://{{ . }}:{{ $.easytier.bastion.peerPort }}{{ end }} \
         --listeners{{ range .easytier.listeners }} {{ . }}{{ end }} \
-        --stun-servers{{ range .easytier.bastion.stunPorts }} {{ $et.bastion }}:{{ . }}{{ end }} \
+        --stun-servers{{ range $host := $et.bastions }}{{ range $.easytier.bastion.stunPorts }} {{ $host }}:{{ . }}{{ end }}{{ end }} \
         --default-protocol udp \
         --disable-tcp-hole-punching true \
         --bind-device true \

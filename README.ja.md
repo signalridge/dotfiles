@@ -138,8 +138,12 @@ nix-darwin、Git のレシピを確認できます。ソースディレクトリ
   （`.chezmoidata/sing-box.yaml`、スクリプト `24`）。
 - **JAIST VPN**：パッチ版 sing-box の OpenConnect エンドポイントと
   `openconnect-auto`/`openconnect-login`（スクリプト `25`、仕事用以外のマシンのみ）。
-- **bastion**：手動でデプロイした中継兼 STUN サーバー。`bastion-import` がその
-  sing-box outbound を gopass に保存します。
+- **二重 bastion**：`dot apply` の前に gopass の `easytier/bastion-host` と任意の
+  `easytier/bastion-secondary`（接続先と STUN）を同期します。arch は中継も許可します。
+  `ssh bastion-bwh vps-client export <device> | bastion-import --primary` と
+  `ssh bastion-vultr vps-client export <device> | bastion-import --secondary` で更新し、
+  `bastion` でプロトコルまたは `Auto` を選択します。Mac で Tailscale を併用する場合は
+  `tailscale set --accept-dns=false` で DNS を sing-box に任せます。
 
 ## AI Harness
 

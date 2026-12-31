@@ -4,7 +4,7 @@
        with `easytierExit` (a name in .easytier.exits, whose fixed IP clients
        point at), or as a plain member with `easytierMember` (a name in
        .easytier.members: fixed IP, no exit proxy). Everything else:
-       member=false. Membership also needs gopass easytier/bastion-host (kept
+       member=false. Membership also needs at least one gopass bastion address (kept
        out of this public repo); without it (fresh machine, CI) the machine
        renders as a non-member. */ -}}
 {{- $role := dict "member" false "exit" "" "name" "" "ip" "" -}}
@@ -25,12 +25,22 @@
 {{-     $role = dict "member" true "exit" "" "name" .easytierMember "ip" (index .easytier.members .easytierMember) -}}
 {{-   end -}}
 {{- end -}}
-{{- $_ := set $role "bastion" "" -}}
 {{- if $role.member -}}
-{{-   if stat (joinPath .chezmoi.homeDir ".local/share/gopass/stores/root/easytier/bastion-host.age") -}}
-{{-     $_ := set $role "bastion" (output (includeTemplate "gopass/command.tmpl" .) "show" "-o" "easytier/bastion-host" | trim) -}}
+{{-   $hosts := list -}}
+{{-   range $key := list "bastion-host" "bastion-secondary" -}}
+{{-     if stat (joinPath $.chezmoi.homeDir ".local/share/gopass/stores/root/easytier" (printf "%s.age" $key)) -}}
+{{-       $ip := output (includeTemplate "gopass/command.tmpl" $) "show" "-o" (printf "easytier/%s" $key) | trim -}}
+{{-       if not (regexMatch "^[0-9]{1,3}([.][0-9]{1,3}){3}$" $ip) }}{{ fail (printf "invalid IPv4 for easytier/%s" $key) }}{{ end -}}
+{{-       range splitList "." $ip -}}
+{{-         if or (gt (atoi .) 255) (ne . (toString (atoi .))) }}{{ fail (printf "invalid IPv4 for easytier/%s" $key) }}{{ end -}}
+{{-       end -}}
+{{-       $hosts = append $hosts $ip -}}
+{{-     end -}}
+{{-   end -}}
+{{-   if $hosts -}}
+{{-     $_ := set $role "bastions" (uniq $hosts) -}}
 {{-   else -}}
-{{-     $role = dict "member" false "exit" "" "name" "" "ip" "" "bastion" "" -}}
+{{-     $role = dict "member" false "exit" "" "name" "" "ip" "" -}}
 {{-   end -}}
 {{- end -}}
 {{- $role | toJson -}}
