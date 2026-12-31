@@ -293,7 +293,7 @@ build_index() {
     rel=${sdir#"$library"/}
     cat=${rel%/*}
     [ "$cat" = "$rel" ] && cat="(top)"
-    desc=$(awk '/^description:/{sub(/^description:[ \t]*/,""); gsub(/[|>"]/,""); if($0!=""){print;exit} getline; sub(/^[ \t]*/,""); gsub(/"/,""); print; exit}' "$md" 2>/dev/null | cut -c1-58)
+    desc=$(awk '/^description:/{sub(/^description:[ \t]*/,""); sub(/^[|>][-+]?[ \t]*$/,""); gsub(/"/,""); if($0!=""){print;exit} getline; sub(/^[ \t]*/,""); gsub(/"/,""); print; exit}' "$md" 2>/dev/null | cut -c1-58)
     printf '%s\t%s\t%s\t%s\n' "$name" "$cat" "$sdir" "$desc"
   done
 }
