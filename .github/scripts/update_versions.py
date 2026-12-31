@@ -77,6 +77,7 @@ ENV_BY_KEY = {
     "diagramDesignRev": "U_DIAGRAM_DESIGN_REV",
     "archifyRev": "U_ARCHIFY_REV",
     "jakubkrehelSkillsRev": "U_JAKUBKREHEL_SKILLS_REV",
+    "supervisorSkillsRev": "U_SUPERVISOR_SKILLS_REV",
 }
 
 HEX_40_RE = re.compile(r"[0-9a-f]{40}")

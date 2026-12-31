@@ -172,6 +172,12 @@
   "baoyu-post-to-wechat" "social"
   "baoyu-post-to-weibo" "social"
   "drawio-skill" "design"
+  "drawio-reconstruction" "design"
+  "benchmark-paper-template" "research"
+  "tech-paper-template" "research"
+  "figure-designer" "research"
+  "rebuttal-guidance" "research"
+  "paper-polish" "writing"
 }}
 
 # ------------------------------------------------------------------------------
@@ -858,6 +864,73 @@
     exact = true
     stripComponents = 3
     include = ["skills-*/skills/{{ $skill }}/**"]
+    refreshPeriod = "168h"
+
+{{ end -}}
+
+# ------------------------------------------------------------------------------
+# HKUSTDial/Supervisor-Skills — curated academic & diagram-reconstruction picks.
+# Dropped (6): deep-research / idea-evaluator (overlap signalridge/ai-research-skills;
+# contradictory rules), intro-drafter / paper-writer (over-prescriptive + 521 lines
+# of duplicated refs + Draft-mode wording risk for unrun results),
+# pre-submission-reviewer (no TeX/PDF scripts + high false positives),
+# vibe-research-workflow (outdated tool matrix + lab-specific private endpoints).
+#
+# License boundary:
+# - others/drawio-reconstruction is MIT (VCG-Bench Authors): installed on all
+#   machines via pinned raw files (9 files, ~80 KB) so work machines never fetch
+#   or cache the CC BY-NC-SA tarball and we skip 12.6 MB of showcase assets/examples.
+# - skills/* and others/rebuttal-guidance are CC BY-NC-SA 4.0 (non-commercial):
+#   gated behind `if not .work` (private machines only).
+#   Note on rebuttal-guidance: use for R1.W1/Q1 concern tracking & no-overpromise
+#   checks only; ignore its mindset-library stats (cluster names mismatch heuristics).
+# ------------------------------------------------------------------------------
+{{- $drawioReconstructionFiles := list
+  "LICENSE"
+  "SKILL.md"
+  "agents/openai.yaml"
+  "requirements.txt"
+  "scripts/batch_manifest.py"
+  "scripts/batch_verify.py"
+  "scripts/check_drawio.py"
+  "scripts/crop_assist.py"
+  "scripts/export_drawio.py"
+}}
+{{- range $file := $drawioReconstructionFiles }}
+[".harnesses/skills/{{ index $cat "drawio-reconstruction" }}/drawio-reconstruction/{{ $file }}"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/HKUSTDial/Supervisor-Skills/{{ $.versions.supervisorSkillsRev }}/others/drawio-reconstruction/{{ $file }}"
+{{- if hasPrefix "scripts/" $file }}
+    executable = true
+{{- end }}
+    refreshPeriod = "168h"
+
+{{ end -}}
+
+{{- if not .work }}
+{{- $supervisorResearchSkills := list
+  "benchmark-paper-template"
+  "tech-paper-template"
+  "figure-designer"
+  "paper-polish"
+}}
+{{- range $skill := $supervisorResearchSkills }}
+[".harnesses/skills/{{ index $cat $skill }}/{{ $skill }}"]
+    type = "archive"
+    url = "https://github.com/HKUSTDial/Supervisor-Skills/archive/{{ $.versions.supervisorSkillsRev }}.tar.gz"
+    exact = true
+    stripComponents = 3
+    include = ["Supervisor-Skills-*/skills/{{ $skill }}/**"]
+    refreshPeriod = "168h"
+
+{{ end -}}
+
+[".harnesses/skills/{{ index $cat "rebuttal-guidance" }}/rebuttal-guidance"]
+    type = "archive"
+    url = "https://github.com/HKUSTDial/Supervisor-Skills/archive/{{ $.versions.supervisorSkillsRev }}.tar.gz"
+    exact = true
+    stripComponents = 3
+    include = ["Supervisor-Skills-*/others/rebuttal-guidance/**"]
     refreshPeriod = "168h"
 
 {{ end -}}

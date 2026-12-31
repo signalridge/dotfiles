@@ -168,6 +168,7 @@ jobs:
           diagram_design_rev=$(gh api repos/cathrynlavery/diagram-design/commits/main -q '.sha')
           archify_rev=$(gh api repos/tt-a1i/archify/commits/main -q '.sha')
           jakubkrehel_skills_rev=$(gh api repos/jakubkrehel/skills/commits/main -q '.sha')
+          supervisor_skills_rev=$(gh api repos/HKUSTDial/Supervisor-Skills/commits/main -q '.sha')
 
           {
             echo "nix_installer=$nix_installer"
@@ -236,6 +237,7 @@ jobs:
             echo "diagram_design_rev=$diagram_design_rev"
             echo "archify_rev=$archify_rev"
             echo "jakubkrehel_skills_rev=$jakubkrehel_skills_rev"
+            echo "supervisor_skills_rev=$supervisor_skills_rev"
           } >> "$GITHUB_OUTPUT"
       - name: Update .chezmoidata/versions.yaml
         env:
@@ -304,6 +306,7 @@ jobs:
           U_DIAGRAM_DESIGN_REV: ${{ steps.versions.outputs.diagram_design_rev }}
           U_ARCHIFY_REV: ${{ steps.versions.outputs.archify_rev }}
           U_JAKUBKREHEL_SKILLS_REV: ${{ steps.versions.outputs.jakubkrehel_skills_rev }}
+          U_SUPERVISOR_SKILLS_REV: ${{ steps.versions.outputs.supervisor_skills_rev }}
         run: python3 .github/scripts/update_versions.py .chezmoidata/versions.yaml
       - name: Check for changes
         id: changes
@@ -389,3 +392,4 @@ jobs:
             | cathrynlavery/diagram-design | `${{ steps.versions.outputs.diagram_design_rev }}` |
             | tt-a1i/archify | `${{ steps.versions.outputs.archify_rev }}` |
             | jakubkrehel/skills | `${{ steps.versions.outputs.jakubkrehel_skills_rev }}` |
+            | HKUSTDial/Supervisor-Skills | `${{ steps.versions.outputs.supervisor_skills_rev }}` |
