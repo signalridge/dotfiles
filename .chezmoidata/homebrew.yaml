@@ -2,6 +2,7 @@ homebrew:
   taps:
     shared:
       - nikitabobko/tap
+      - papilotai/tap
     work: [] # func comes from run_onchange_after_16_azure-functions-core-tools (Azure CDN)
     private: []
   brews:
@@ -37,6 +38,7 @@ homebrew:
       - nikitabobko/tap/aerospace
       - obs
       - orbstack
+      - papilotai/tap/papilot # AI LaTeX editor desktop app
       - pdf-expert
       - raycast # (HotKey: alt/option + space)search, caculate and run scripts(with many plugins)
       - rustdesk
